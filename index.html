@@ -1,185 +1,387 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Justpasteite</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gifhub — Layanan Simpan &amp; Berbagi Teks Cepat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    /**
+     * Configure Tailwind CSS to use class-based dark mode and custom Gifhub
+     * font families and color tokens.
+     */
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            gifhub: {
+              bgDark: '#070814',
+              cardDark: '#1b1348',
+              cardDarkDeep: '#120d33',
+              surfaceDark: '#14152b',
+              accent: '#5b5cf6',
+              accentHover: '#4a4be8',
+            }
+          }
         }
-        body {
-            background-color: #f7f7f7;
-            padding: 20px 10px;
-            color: #333;
-        }
-        .header-title {
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            padding-left: 10px;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 8px;
-            padding: 20px 15px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        .date-info {
-            color: #888;
-            font-size: 13px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 10px;
-        }
-        /* Box Kuning Utama */
-        .content-box {
-            border-top: 4px solid #ffcc00;
-            border-radius: 4px;
-            padding: 15px 10px;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-        }
-        .section-title {
-            text-align: center;
-            font-size: 13px;
-            font-weight: bold;
-            color: #444;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-        /* Tombol Join Group */
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-        .btn-join {
-            flex: 1;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: white;
-            font-weight: bold;
-            font-size: 14px;
-            text-align: center;
-        }
-        .btn-telegram { background-color: #0088cc; }
-        .btn-facebook { background-color: #1877f2; }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-        /* Sub Judul Daftar Link */
-        .list-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            margin-bottom: 15px;
-        }
-        .list-header::before {
-            content: "";
-            position: absolute;
-            left: 5px;
-            width: 4px;
-            height: 18px;
-            background-color: #ffcc00;
-            border-radius: 2px;
-        }
-
-        /* Item Baris Link */
-        .link-item {
-            background-color: #fffdf0;
-            border: 1px solid #fff5cc;
-            border-radius: 6px;
-            padding: 12px 15px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .link-text {
-            font-size: 14px;
-            font-weight: 500;
-            color: #333;
-        }
-        .btn-action {
-            background-color: #ffc107;
-            color: #000;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            display: inline-block;
-        }
-        .btn-download {
-            background-color: #ffc107;
-            color: #000;
-            text-decoration: none;
-            padding: 10px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            display: block;
-            text-align: center;
-        }
-    </style>
+    /* Subtle custom scrollbars for text areas, previews, and lists */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.65);
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen bg-[#070814] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Non-blocking toast container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
 
-    <div class="header-title">Justpasteite</div>
-
-    <div class="card">
-        <div class="date-info">Diterbitkan pada 26_11</div>
-
-        <div class="content-box">
-            <!-- Section Join Group -->
-            <div class="section-title">JOIN GROUP SINI</div>
-            <div class="btn-group">
-                <a href="https://t.me/username_telegram" class="btn-join btn-telegram" target="_blank">Telegram</a>
-                <a href="https://facebook.com/username_fb" class="btn-join btn-facebook" target="_blank">Facebook</a>
+  <div class="min-h-screen flex flex-col">
+    <!-- ========================================================= -->
+    <!-- 1. GIFHUB TOP HEADER                                      -->
+    <!-- ========================================================= -->
+    <header id="main-header" class="sticky top-0 z-30 border-b border-indigo-500/15 bg-[#0b0c1e]/90 backdrop-blur-md transition-colors">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Brand Logo, "Gifhub" Title, and Subtitle -->
+        <button
+          id="brand-home-btn"
+          type="button"
+          class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
+          title="Buka postingan aktif"
+        >
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center leading-tight">
+              <span id="brand-title-gif" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Gif</span>
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-indigo-400">hub</span>
             </div>
+            <p id="brand-subtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">
+              Layanan Simpan &amp; Berbagi Teks Cepat
+            </p>
+          </div>
+        </button>
 
-            <!-- Section Daftar Link -->
-            <div class="list-header">
-                <div class="section-title" style="margin-bottom:0;">DAFTAR LINK</div>
-            </div>
+        <!-- Theme Toggle & Saved Posts Drawer Trigger -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-amber-300 transition active:scale-95"
+            aria-label="Ganti tema terang atau gelap"
+            title="Ganti Tema Terang / Gelap"
+          >
+            <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moon-icon" class="w-5 h-5 hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
 
-            <!-- Baris Link 1 -->
-            <div class="link-item">
-                <span class="link-text">Langsung VINDEY</span>
-                <a href="#" class="btn-action">Buka Link</a>
-            </div>
-
-            <!-- Baris Link 2 -->
-            <div class="link-item">
-                <span class="link-text">Langsung VINDEY</span>
-                <a href="#" class="btn-action">Buka Link</a>
-            </div>
-
-            <!-- Baris Link 3 -->
-            <div class="link-item">
-                <span class="link-text">Langsung VINDEY</span>
-                <a href="#" class="btn-action">Buka Link</a>
-            </div>
-
-            <!-- Baris Link 4 -->
-            <div class="link-item">
-                <span class="link-text">Langsung VINDEY</span>
-                <a href="#" class="btn-action">Buka Link</a>
-            </div>
-
-            <!-- Baris Download Special -->
-            <div class="link-item">
-                <span class="link-text">Langsung VINDEY</span>
-                <a href="#" class="btn-download">DOWNLOAD VIDIO OCHEL</a>
-            </div>
+          <div class="relative">
+            <button
+              id="menu-drawer-btn"
+              type="button"
+              class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 transition active:scale-95"
+              aria-label="Buka daftar postingan tersimpan"
+              title="Daftar Postingan Tersimpan"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <span
+              id="saved-count-badge"
+              class="-top-1.5 -right-1.5 absolute min-w-[20px] h-5 px-1.5 rounded-full bg-indigo-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md shadow-indigo-500/40"
+            >
+              3
+            </span>
+          </div>
         </div>
-    </div>
+      </div>
+    </header>
 
-</body>
-</html>
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-7">
+      <!-- ========================================================= -->
+      <!-- 2. NEW / EDIT POST EDITOR VIEW ("BUAT POSTINGAN BARU")    -->
+      <!-- ========================================================= -->
+      <section id="editor-view" class="space-y-4">
+        <div
+          id="editor-card"
+          class="rounded-3xl bg-gradient-to-b from-[#23175c] via-[#191142] to-[#120d2e] text-white shadow-2xl shadow-indigo-950/60 border border-indigo-400/20 p-5 sm:p-6 transition-colors"
+        >
+          <!-- Editor Header & Quick Reader Switch -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-indigo-400/15">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 mb-1.5">
+                Editor Postingan Gifhub
+              </span>
+              <h1 id="editor-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Buat Postingan Baru di Gifhub
+              </h1>
+              <p class="text-xs sm:text-sm text-indigo-200/75 mt-0.5">
+                Tempel link atau tulis catatan bebas — tautan langsung aktif &amp; bisa diklik.
+              </p>
+            </div>
+
+            <button
+              id="view-active-post-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition shrink-0"
+            >
+              Lihat Postingan Aktif
+            </button>
+          </div>
+
+          <form id="post-form" class="space-y-4">
+            <!-- Post Title Input (defaults to "Tanpa Judul" when empty) -->
+            <div>
+              <label for="input-title" class="block text-xs sm:text-sm font-semibold text-indigo-100 mb-1.5">
+                Judul Postingan <span class="text-indigo-300/65 font-normal">(opsional — otomatis "Tanpa Judul" jika kosong)</span>
+              </label>
+              <input
+                id="input-title"
+                type="text"
+                maxlength="120"
+                placeholder="Tanpa Judul"
+                class="w-full px-4 py-3 rounded-2xl bg-[#0e0a24] border border-indigo-400/25 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 outline-none text-sm sm:text-base text-white placeholder-indigo-200/35 transition"
+              />
+            </div>
+
+            <!-- Quick Link Helper & Clipboard Paste Toolbar -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-[#100b2a] border border-indigo-400/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                  Sisipkan Link Cepat &amp; Tempel
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    id="paste-clipboard-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/35 text-xs font-semibold text-indigo-100 transition active:scale-95"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <span>Tempel Link/Teks</span>
+                  </button>
+
+                  <button
+                    id="clear-editor-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/25 text-xs font-semibold text-rose-200 transition active:scale-95"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span>Bersihkan</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Label + URL Quick Link Inserter (inserts [label](url) when label is provided) -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <input
+                  id="quick-link-text"
+                  type="text"
+                  placeholder="Label tautan (opsional, misal: Buka Situs)"
+                  class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 outline-none text-xs sm:text-sm text-white placeholder-indigo-200/35"
+                />
+                <input
+                  id="quick-link-url"
+                  type="text"
+                  placeholder="Tempel link di sini (https://...)"
+                  class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 outline-none text-xs sm:text-sm text-white placeholder-indigo-200/35"
+                />
+                <button
+                  id="insert-link-btn"
+                  type="button"
+                  class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+                >
+                  + Sisipkan Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Prominent Link & Text Paste Box -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="input-content" class="block text-xs sm:text-sm font-bold text-white">
+                  Tempel Link &amp; Tulis Konten
+                </label>
+                <span id="editor-char-counter" class="text-xs font-medium text-indigo-200/80">
+                  0 karakter
+                </span>
+              </div>
+              <textarea
+                id="input-content"
+                rows="7"
+                required
+                placeholder="Tempel link (https://...) atau format [teks link](https://...) dan tulis catatan di sini...&#10;&#10;Contoh:&#10;Kunjungi [Dokumentasi MDN](https://developer.mozilla.org)&#10;Atau tempel link langsung: https://github.com"
+                class="w-full px-4 py-3.5 rounded-2xl bg-[#0e0a24] border-2 border-indigo-400/30 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/35 outline-none text-sm sm:text-base text-white placeholder-indigo-200/35 leading-relaxed resize-y transition"
+              ></textarea>
+            </div>
+
+            <!-- Live Clickable Link Preview + Detected URLs -->
+            <div class="rounded-2xl bg-[#0d0922] border border-indigo-400/25 overflow-hidden">
+              <div class="px-4 py-2.5 bg-[#150f36] border-b border-indigo-400/15 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-200 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                  Pratinjau Langsung (Link Bisa Diklik)
+                </span>
+                <span id="detected-url-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[11px] font-bold">
+                  0 URL terdeteksi
+                </span>
+              </div>
+
+              <div
+                id="live-preview-box"
+                class="p-4 text-sm text-indigo-50/95 whitespace-pre-wrap break-words leading-relaxed min-h-[84px] max-h-52 overflow-y-auto"
+              >
+                <span class="text-indigo-200/45 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>
+              </div>
+
+              <div id="detected-urls-strip" class="px-4 py-2.5 border-t border-indigo-400/15 bg-[#090619]/80 hidden">
+                <div class="text-[11px] font-semibold text-indigo-300/80 mb-1.5">URL Terdeteksi:</div>
+                <div id="detected-urls-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+              <button
+                id="cancel-edit-btn"
+                type="button"
+                class="hidden px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-indigo-100 transition"
+              >
+                Batal Edit
+              </button>
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/35 transition active:scale-[0.99]"
+              >
+                Simpan &amp; Lihat Postingan
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3. POST READER VIEW                                       -->
+      <!-- ========================================================= -->
+      <section id="reader-view" class="hidden space-y-4">
+        <div
+          id="reader-card"
+          class="rounded-3xl bg-gradient-to-b from-[#23175c] via-[#191142] to-[#120d2e] text-white shadow-2xl shadow-indigo-950/60 border border-indigo-400/20 overflow-hidden transition-colors"
+        >
+          <div class="p-5 sm:p-6 pb-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+              <h2 id="post-title-display" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white break-words">
+                Tanpa Judul
+              </h2>
+              <span id="char-count-display" class="text-xs sm:text-sm font-medium text-indigo-200/75 flex items-center gap-1.5 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-300/80 inline-block"></span>
+                0 karakter
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-indigo-200/75 mb-5">
+              Tautan aktif dan dapat diakses langsung.
+            </p>
+
+            <!-- Tabs: Teks & Link | Daftar URL (n) | Raw -->
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-[#100b29]/90 border border-indigo-400/15 mb-4">
+              <button
+                id="tab-rich"
+                type="button"
+                data-tab="rich"
+                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#22194d] text-white shadow-sm transition"
+              >
+                Teks &amp; Link
+              </button>
+              <button
+                id="tab-urls"
+                type="button"
+                data-tab="urls"
+                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition"
+              >
+                Daftar URL (<span id="url-count-label">0</span>)
+              </button>
+              <button
+                id="tab-raw"
+                type="button"
+                data-tab="raw"
+                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition"
+              >
+                Raw
+              </button>
+            </div>
+
+            <!-- Copy Content Button -->
+            <div>
+              <button
+                id="copy-content-btn"
+                type="button"
+                class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#120d2e]/90 hover:bg-[#1a1340] border border-indigo-300/20 text-sm font-semibold text-white transition active:scale-[0.98]"
+              >
+                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copy-btn-text">Salin Konten</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reader Content Panels -->
+          <div class="border-y border-indigo-400/15 bg-[#0e0a24]/85 px-5 sm:px-6 py-5 min-h-[200px] max-h-[420px] overflow-y-auto">
+            <div
+              id="panel-rich"
+              class="reader-panel whitespace-pre-wrap break-words leading-relaxed text-indigo-50/95 transition-all"
+              style="font-size: 100%;"
+            ></div>
+
+            <div id="panel-urls" class="reader-panel hidden space-y-2.5"></div>
+
+            <pre
+              id="panel-raw"
+              class="reader-panel hidden font-mono text-xs sm:text-sm whitespace-pre-wrap break-words text-indigo-100/90 leading-relaxed"
+            ></pre>
+          </div>
+
+          <!-- Reader Footer Controls -->
+          <div class="p-5 sm:p-6 pt-4 space-y-4 bg-[#16103b]/80">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div class="inline
