@@ -1,0 +1,1408 @@
+
+<!DOCTYPE html>
+<html lang="id" class="dark" data-glow="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gifhub — Layanan Simpan &amp; Berbagi Teks Cepat</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Google Fonts Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    // Konfigurasi Tailwind CSS menggunakan mode gelap berbasis class
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Variabel warna tema gelap (default) & aksen glow */
+    :root {
+      --bg-page: #070913;
+      --bg-header: rgba(10, 13, 25, 0.9);
+      --bg-pill: #15192B;
+      --bg-pill-hover: #1E2440;
+      --border-pill: #252B4A;
+      --bg-card-body: #0E1222;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --link-color: #8E9BFF;
+      --link-hover: #B8C0FF;
+
+      /* Aksen Indigo Glow */
+      --accent-primary: #635BFF;
+      --accent-pill-bg: #7C2AE8;
+      --accent-pill-text: #FFFFFF;
+      --card-header-start: #261E5A;
+      --card-header-mid: #1A163D;
+      --card-header-end: #0E1222;
+      --card-border: #362F78;
+      --card-glow: rgba(124, 42, 232, 0.26);
+    }
+
+    /* Mode Terang */
+    html:not(.dark) {
+      --bg-page: #EEF2F6;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-pill: #FFFFFF;
+      --bg-pill-hover: #F8FAFC;
+      --border-pill: #CBD5E1;
+      --bg-card-body: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --link-color: #4F46E5;
+      --link-hover: #3730A3;
+      --card-header-start: #E0E7FF;
+      --card-header-mid: #EDE9FE;
+      --card-header-end: #FFFFFF;
+      --card-border: #A5B4FC;
+      --card-glow: rgba(99, 91, 255, 0.14);
+    }
+
+    /* Variasi Tema Glow (Dark Mode) */
+    html.dark[data-glow="indigo"] {
+      --accent-primary: #635BFF;
+      --accent-pill-bg: #7C2AE8;
+      --accent-pill-text: #FFFFFF;
+      --card-header-start: #261E5A;
+      --card-header-mid: #1A163D;
+      --card-header-end: #0E1222;
+      --card-border: #362F78;
+      --card-glow: rgba(124, 42, 232, 0.26);
+    }
+
+    html.dark[data-glow="emerald"] {
+      --accent-primary: #10B981;
+      --accent-pill-bg: #047857;
+      --accent-pill-text: #FFFFFF;
+      --card-header-start: #0F3A34;
+      --card-header-mid: #0C2629;
+      --card-header-end: #0E1222;
+      --card-border: #1C5C53;
+      --card-glow: rgba(16, 185, 129, 0.22);
+    }
+
+    html.dark[data-glow="rose"] {
+      --accent-primary: #F43F5E;
+      --accent-pill-bg: #BE123C;
+      --accent-pill-text: #FFFFFF;
+      --card-header-start: #45162B;
+      --card-header-mid: #2C1224;
+      --card-header-end: #0E1222;
+      --card-border: #6B2142;
+      --card-glow: rgba(244, 63, 94, 0.24);
+    }
+
+    html.dark[data-glow="amber"] {
+      --accent-primary: #F59E0B;
+      --accent-pill-bg: #B45309;
+      --accent-pill-text: #FFFFFF;
+      --card-header-start: #422B12;
+      --card-header-mid: #291C12;
+      --card-header-end: #0E1222;
+      --card-border: #69441B;
+      --card-glow: rgba(245, 158, 11, 0.22);
+    }
+
+    /* Variasi Tema Glow (Light Mode) */
+    html:not(.dark)[data-glow="emerald"] {
+      --accent-primary: #059669;
+      --accent-pill-bg: #059669;
+      --card-header-start: #D1FAE5;
+      --card-header-mid: #ECFDF5;
+      --card-header-end: #FFFFFF;
+      --card-border: #6EE7B7;
+    }
+
+    html:not(.dark)[data-glow="rose"] {
+      --accent-primary: #E11D48;
+      --accent-pill-bg: #E11D48;
+      --card-header-start: #FFE4E6;
+      --card-header-mid: #FFF1F2;
+      --card-header-end: #FFFFFF;
+      --card-border: #FDA4AF;
+    }
+
+    html:not(.dark)[data-glow="amber"] {
+      --accent-primary: #D97706;
+      --accent-pill-bg: #D97706;
+      --card-header-start: #FEF3C7;
+      --card-header-mid: #FFFBEB;
+      --card-header-end: #FFFFFF;
+      --card-border: #FCD34D;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Gaya tombol & badge pendukung */
+    .meta-pill {
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-pill);
+      color: var(--text-primary);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .meta-pill:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    /* Kartu postingan utama */
+    .paste-card {
+      border-radius: 1.5rem;
+      border: 1px solid var(--card-border);
+      background-color: var(--bg-card-body);
+      box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.7), 0 0 38px -8px var(--card-glow);
+      overflow: hidden;
+    }
+
+    .paste-card-top {
+      background: linear-gradient(180deg, var(--card-header-start) 0%, var(--card-header-mid) 56%, var(--card-header-end) 100%);
+    }
+
+    .paste-card-bottom {
+      background: linear-gradient(180deg, var(--card-header-end) 0%, var(--card-header-mid) 100%);
+    }
+
+    /* Tautan URL di dalam konten */
+    .content-link {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      word-break: break-all;
+    }
+
+    .content-link:hover {
+      color: var(--link-hover);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- HEADER NAVIGASI ATAS -->
+  <header style="background-color: var(--bg-header); border-color: var(--border-pill);" class="sticky top-0 z-30 border-b backdrop-blur-md">
+    <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Logo Ungu Gifhub + Subjudul -->
+      <button id="btn-brand-home" type="button" class="flex items-center gap-3 text-left min-w-0 group focus:outline-none">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#5B54F6] via-[#6D4AFF] to-[#4338CA] flex items-center justify-center shadow-lg shadow-indigo-600/30 shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 3.5A2.5 2.5 0 0 1 8.5 1h6.379a2.5 2.5 0 0 1 1.767.732l2.622 2.622A2.5 2.5 0 0 1 20 6.121V15.5a2.5 2.5 0 0 1-2.5 2.5H15v2.5A2.5 2.5 0 0 1 12.5 23h-6A2.5 2.5 0 0 1 4 20.5v-14A2.5 2.5 0 0 1 6.5 4H6v-.5Zm2.5-.5a.5.5 0 0 0-.5.5V4h4.5A2.5 2.5 0 0 1 15 6.5V16h2.5a.5.5 0 0 0 .5-.5V7h-2.5A1.5 1.5 0 0 1 14 5.5V3H8.5Zm-.5 6.5a1 1 0 0 1 1-1h3.5a1 1 0 1 1 0 2H10v2h1.5v-.5a.75.75 0 0 1 1.5 0v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-3.5Z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">
+            <span>Gif</span><span class="text-[#7C83FF]">hub</span>
+          </div>
+          <p style="color: var(--text-secondary);" class="text-[11px] sm:text-xs truncate">
+            Layanan Simpan &amp; Berbagi Teks Cepat
+          </p>
+        </div>
+      </button>
+
+      <!-- Sakelar Tema Terang/Gelap & Menu Hamburger Riwayat -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-toggle-theme"
+          type="button"
+          aria-label="Ubah tema terang atau gelap"
+          title="Ubah Tema Terang / Gelap"
+          class="meta-pill w-10 h-10 rounded-full flex items-center justify-center active:scale-95"
+        >
+          <!-- Ikon Matahari (saat mode gelap aktif) -->
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Ikon Bulan (saat mode terang aktif) -->
+          <svg id="icon-moon" class="w-4 h-4 text-indigo-600 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="btn-open-drawer"
+          type="button"
+          aria-label="Buka riwayat postingan Gifhub"
+          title="Riwayat Postingan"
+          class="meta-pill w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 relative"
+        >
+          <svg class="w-5 h-5" style="color: var(--text-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span id="drawer-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#635BFF] text-white text-[10px] font-bold flex items-center justify-center">
+            1
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOTIFIKASI TOAST (Pengganti alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-4 w-full max-w-md flex justify-center">
+    <div id="toast-box" class="hidden pointer-events-auto px-4 py-2.5 rounded-full bg-[#171C33] border border-[#3B4378] text-white text-xs sm:text-sm font-medium shadow-2xl items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-message">Tautan disalin!</span>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pb-12">
+
+    <!-- =====================================================================
+         MODE LIHAT POSTINGAN (Area ruang kosong bersih di atas kartu utama)
+    ====================================================================== -->
+    <section id="view-post-section">
+
+      <!-- Area ruang kosong bersih di atas kartu utama (tanpa baris metadata pill) -->
+      <div aria-hidden="true" class="h-20 sm:h-28 w-full"></div>
+
+      <!-- KARTU POSTINGAN UTAMA -->
+      <article class="paste-card">
+        <div class="paste-card-top p-5 sm:p-6 space-y-4 border-b" style="border-color: var(--border-pill);">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <h1 id="view-title" class="text-xl sm:text-2xl font-extrabold tracking-tight break-words">
+                Tanpa Judul
+              </h1>
+              <p style="color: var(--text-secondary);" class="text-xs sm:text-sm mt-1">
+                Tautan aktif dan dapat diakses langsung.
+              </p>
+            </div>
+
+            <div style="color: var(--text-secondary);" class="flex items-center gap-1.5 text-xs sm:text-sm shrink-0 pt-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
+              <span id="view-char-count" class="text-right leading-tight">48 karakter</span>
+            </div>
+          </div>
+
+          <!-- Tab Navigasi: Teks & Link | Daftar URL (X) | Raw -->
+          <div class="inline-flex flex-wrap items-center p-1 rounded-xl border" style="background-color: var(--bg-pill); border-color: var(--border-pill);">
+            <button type="button" data-tab="formatted" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Teks &amp; Link
+            </button>
+            <button type="button" data-tab="urls" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+              Daftar URL (<span id="url-count-badge">1</span>)
+            </button>
+            <button type="button" data-tab="raw" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+              Raw
+            </button>
+          </div>
+
+          <!-- Tombol Salin Konten -->
+          <div>
+            <button id="btn-copy-content" type="button" class="meta-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 active:scale-95">
+              <svg class="w-4 h-4" style="color: var(--text-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-content-label">Salin Konten</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Isi Konten -->
+        <div class="p-5 sm:p-7 min-h-[160px]" style="background-color: var(--bg-card-body);">
+          <!-- Panel 1: Teks & Link (+ Pratinjau GIF opsional) -->
+          <div id="tab-panel-formatted" class="space-y-4">
+            <div id="view-gif-container" class="hidden rounded-2xl overflow-hidden border" style="border-color: var(--border-pill); background-color: var(--bg-pill);">
+              <img
+                id="view-gif-image"
+                src=""
+                alt="GIF Postingan Gifhub"
+                class="w-full max-h-80 object-contain mx-auto bg-black/30"
+              />
+              <div class="px-3.5 py-2 flex items-center justify-between text-[11px]" style="color: var(--text-secondary); border-top: 1px solid var(--border-pill);">
+                <span class="font-semibold text-[#8E9BFF]">GIF TERSEMAT</span>
+                <a id="view-gif-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline">Buka GIF ↗</a>
+              </div>
+            </div>
+
+            <div id="view-formatted-text" style="font-size: 16px;" class="leading-relaxed whitespace-pre-wrap break-words"></div>
+          </div>
+
+          <!-- Panel 2: Daftar URL -->
+          <div id="tab-panel-urls" class="hidden space-y-2.5">
+            <div id="extracted-urls-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Panel 3: Raw -->
+          <div id="tab-panel-raw" class="hidden">
+            <pre
+              id="view-raw-text"
+              style="font-size: 14px; background-color: var(--bg-pill); border-color: var(--border-pill);"
+              class="p-4 rounded-xl border font-mono overflow-x-auto whitespace-pre-wrap break-all leading-relaxed"
+            ></pre>
+          </div>
+        </div>
+
+        <!-- Footer Kartu -->
+        <div class="paste-card-bottom p-5 sm:p-6 border-t space-y-4" style="border-color: var(--border-pill);">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="meta-pill inline-flex items-center rounded-xl overflow-hidden text-xs sm:text-sm font-semibold">
+              <button id="btn-font-dec" type="button" class="px-3 py-1.5 hover:bg-white/5 transition" title="Perkecil ukuran teks">A-</button>
+              <span id="font-scale-label" class="px-2.5 py-1.5 border-x text-xs" style="border-color: var(--border-pill);">100%</span>
+              <button id="btn-font-inc" type="button" class="px-3 py-1.5 hover:bg-white/5 transition" title="Perbesar ukuran teks">A+</button>
+            </div>
+
+            <button id="btn-open-qr" type="button" class="text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition py-1.5">
+              <svg class="w-4 h-4" style="color: var(--text-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+                <path d="M14 14h3v3h-3z"></path>
+                <path d="M17 17h4v4h-4z"></path>
+                <path d="M14 20h2"></path>
+              </svg>
+              <span>Kode QR</span>
+            </button>
+
+            <button id="btn-download-txt" type="button" class="text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition py-1.5">
+              <svg class="w-4 h-4" style="color: var(--text-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh .txt</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--text-secondary);">
+            <button id="btn-share-post" type="button" class="flex items-center gap-1.5 font-medium hover:opacity-80 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Bagikan</span>
+            </button>
+
+            <button id="btn-open-report" type="button" class="flex items-center gap-1.5 font-medium hover:text-rose-400 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Laporkan</span>
+            </button>
+          </div>
+
+          <div class="pt-1">
+            <button id="btn-switch-to-create" type="button" class="text-xs sm:text-sm font-bold text-[#7C83FF] hover:text-[#A5AAFF] transition inline-flex items-center gap-1">
+              <span>+ Buat Postingan Baru</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         MODE BUAT POSTINGAN BARU (Gifhub)
+    ====================================================================== -->
+    <section id="create-post-section" class="hidden pt-6 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Buat Postingan Baru</h1>
+          <p style="color: var(--text-secondary);" class="text-xs sm:text-sm">
+            Simpan teks, tautan, atau GIF di Gifhub dan buat kode tautan baru.
+          </p>
+        </div>
+
+        <button id="btn-back-to-view" type="button" class="meta-pill px-3.5 py-2 rounded-full text-xs font-semibold shrink-0">
+          ← Lihat Postingan
+        </button>
+      </div>
+
+      <form id="create-post-form" class="paste-card">
+        <div class="paste-card-top p-5 sm:p-6 space-y-4 border-b" style="border-color: var(--border-pill);">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-post-title" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Judul Postingan (Opsional)
+              </label>
+              <span class="text-[11px]" style="color: var(--text-muted);">Kosong = Tanpa Judul</span>
+            </div>
+            <input
+              id="input-post-title"
+              type="text"
+              maxlength="100"
+              placeholder="Tanpa Judul"
+              style="background-color: var(--bg-pill); border-color: var(--border-pill);"
+              class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium outline-none focus:border-[#635BFF] transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-post-author" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+                Penulis / Anonim
+              </label>
+              <input
+                id="input-post-author"
+                type="text"
+                maxlength="40"
+                placeholder="Tamu / Anonim"
+                style="background-color: var(--bg-pill); border-color: var(--border-pill);"
+                class="w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none focus:border-[#635BFF] transition"
+              />
+            </div>
+
+            <div>
+              <label for="input-post-expiry" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+                Masa Kedaluwarsa
+              </label>
+              <select
+                id="input-post-expiry"
+                style="background-color: var(--bg-pill); border-color: var(--border-pill);"
+                class="w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none focus:border-[#635BFF] transition"
+              >
+                <option value="1 jam dari sekarang">1 Jam</option>
+                <option value="1 hari dari sekarang">1 Hari</option>
+                <option value="1 minggu dari sekarang" selected>1 Minggu</option>
+                <option value="1 bulan dari sekarang">1 Bulan</option>
+                <option value="Selamanya (Tidak kedaluwarsa)">Selamanya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="input-post-gif" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+                URL GIF Opsional
+              </label>
+              <button id="btn-clear-gif" type="button" class="text-[11px] text-[#8E9BFF] hover:underline">
+                Hapus GIF
+              </button>
+            </div>
+            <input
+              id="input-post-gif"
+              type="url"
+              placeholder="https://media.giphy.com/media/.../giphy.gif"
+              style="background-color: var(--bg-pill); border-color: var(--border-pill);"
+              class="w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#635BFF] transition"
+            />
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="text-[11px] mr-1" style="color: var(--text-muted);">Preset GIF:</span>
+              <button type="button" data-quick-gif="https://placehold.co/640x320/261E5A/E0E7FF?text=GIFHUB+GIF+%E2%9C%A8" class="quick-gif-chip meta-pill px-2.5 py-1 rounded-full text-[11px] font-medium">
+                ✨ Indigo Glow
+              </button>
+              <button type="button" data-quick-gif="https://placehold.co/640x320/1E1B4B/C7D2FE?text=GIFHUB+LOOP+%F0%9F%92%BB" class="quick-gif-chip meta-pill px-2.5 py-1 rounded-full text-[11px] font-medium">
+                💻 Code Loop
+              </button>
+              <button type="button" data-quick-gif="https://placehold.co/640x320/311042/F5D0FE?text=GIFHUB+LINK+%F0%9F%94%97" class="quick-gif-chip meta-pill px-2.5 py-1 rounded-full text-[11px] font-medium">
+                🔗 Link Drop
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4" style="background-color: var(--bg-card-body);">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-post-content" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Teks &amp; Daftar Link
+              </label>
+              <span id="editor-char-counter" class="text-xs" style="color: var(--text-muted);">0 karakter</span>
+            </div>
+            <textarea
+              id="input-post-content"
+              rows="7"
+              required
+              placeholder="Tulis atau tempel teks serta tautan URL di sini..."
+              style="background-color: var(--bg-pill); border-color: var(--border-pill);"
+              class="w-full rounded-2xl border p-4 text-sm sm:text-base leading-relaxed outline-none focus:border-[#635BFF] transition resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-semibold" style="color: var(--text-secondary);">Tema Warna Kartu:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-select-glow="indigo" class="glow-choice-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#7C2AE8] text-white ring-2 ring-white">
+                • Indigo Glow
+              </button>
+              <button type="button" data-select-glow="emerald" class="glow-choice-btn px-3 py-1 rounded-full text-xs font-semibold bg-emerald-700 text-white">
+                • Emerald
+              </button>
+              <button type="button" data-select-glow="rose" class="glow-choice-btn px-3 py-1 rounded-full text-xs font-semibold bg-rose-700 text-white">
+                • Rose
+              </button>
+              <button type="button" data-select-glow="amber" class="glow-choice-btn px-3 py-1 rounded-full text-xs font-semibold bg-amber-700 text-white">
+                • Amber
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#5B54F6] via-[#6D4AFF] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/30 active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Simpan &amp; Buat Tautan Gifhub</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       DRAWER RIWAYAT POSTINGAN (Menu Hamburger Kanan Atas)
+  ====================================================================== -->
+  <div id="history-drawer-overlay" class="fixed inset-0 z-40 bg-black/65 backdrop-blur-xs hidden">
+    <aside
+      style="background-color: var(--bg-card-body); border-color: var(--border-pill);"
+      class="ml-auto w-full max-w-sm h-full border-l p-5 flex flex-col justify-between shadow-2xl"
+    >
+      <div class="space-y-4 overflow-y-auto pr-1">
+        <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-pill);">
+          <div>
+            <h2 class="text-base font-extrabold">Riwayat Gifhub</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">Postingan tersimpan di browser ini</p>
+          </div>
+          <button id="btn-close-drawer" type="button" class="meta-pill w-8 h-8 rounded-lg flex items-center justify-center text-sm">
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="btn-drawer-new-post"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#5B54F6] to-[#7C3AED] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow"
+        >
+          <span>+ Buat Postingan Baru</span>
+        </button>
+
+        <div id="saved-posts-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="pt-3 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border-pill); color: var(--text-muted);">
+        <span>Gifhub Local Storage</span>
+        <button id="btn-reset-demo" type="button" class="text-[#8E9BFF] hover:underline">
+          Reset Default
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MODAL KODE QR
+  ====================================================================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div style="background-color: var(--bg-card-body); border-color: var(--card-border);" class="w-full max-w-xs rounded-3xl border p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Kode QR Gifhub</h3>
+        <button id="btn-close-qr" type="button" class="meta-pill w-8 h-8 rounded-full text-xs">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white inline-block mx-auto shadow-inner">
+        <canvas id="qr-canvas" width="180" height="180" class="block"></canvas>
+      </div>
+
+      <p id="qr-url-label" class="text-xs font-mono text-[#8E9BFF] break-all"></p>
+
+      <button
+        id="btn-copy-qr-url"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-[#635BFF] hover:brightness-110 text-white text-xs font-bold transition"
+      >
+        Salin Tautan QR
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL LAPORKAN
+  ====================================================================== -->
+  <div id="report-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div style="background-color: var(--bg-card-body); border-color: var(--card-border);" class="w-full max-w-sm rounded-3xl border p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <span class="text-amber-400">⚠️</span> Laporkan ke Gifhub
+        </h3>
+        <button id="btn-close-report" type="button" class="meta-pill w-8 h-8 rounded-full text-xs">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+        Laporkan postingan <strong id="report-post-code" class="text-[#8E9BFF]">#BNZZYb</strong> jika melanggar kebijakan layanan <strong class="text-current">Gifhub</strong>.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="btn-cancel-report" type="button" class="meta-pill px-4 py-2 rounded-xl text-xs font-semibold">
+          Batal
+        </button>
+        <button id="btn-submit-report" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+          Kirim Laporan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Penyimpanan utama Gifhub di localStorage + migrasi otomatis dari kunci lama
+      const PRIMARY_STORAGE_KEY = 'gifhub_posts_v1';
+      const LEGACY_STORAGE_KEYS = ['pastelinkcode_posts_v1', 'gifhub_pastelink_posts_v2', 'gifhub_pastelink_posts_v1'];
+      const THEME_STORAGE_KEY = 'gifhub_theme_v1';
+
+      const GLOW_THEMES = [
+        { id: 'indigo', label: 'Indigo Glow' },
+        { id: 'emerald', label: 'Emerald' },
+        { id: 'rose', label: 'Rose' },
+        { id: 'amber', label: 'Amber' },
+      ];
+
+      const DEFAULT_POST = {
+        id: 'BNZZYb',
+        title: 'Tanpa Judul',
+        content: [
+          'Gratisan',
+          '',
+          'https://bicolink.com/23gyH4c',
+          '',
+          'Gabung grup tel3 untuk melihat lebih banyak',
+          'https://t.me/GenzetBup',
+          '',
+          'Preview:',
+          'https://aceimg.com/upload/?f=GMP8ctLHF.mp4',
+          'Pass:123',
+          '',
+          '➡️ Chữ ký mẫu, thay đổi trong /account/setting ⬅️',
+        ].join('\n'),
+        gifUrl: '',
+        createdAt: 'Sat, Nov 28, 2026 7:14 PM',
+        expiry: '1 minggu dari sekarang',
+        author: 'Tamu / Anonim',
+        glow: 'indigo',
+        views: 0,
+      };
+
+      let posts = loadPostsWithMigration();
+      let activePostId = posts[0].id;
+      let currentTab = 'formatted';
+      let fontScale = 100;
+      let selectedEditorGlow = 'indigo';
+
+      const els = {
+        viewSection: document.getElementById('view-post-section'),
+        createSection: document.getElementById('create-post-section'),
+
+        btnBrandHome: document.getElementById('btn-brand-home'),
+        btnToggleTheme: document.getElementById('btn-toggle-theme'),
+        iconSun: document.getElementById('icon-sun'),
+        iconMoon: document.getElementById('icon-moon'),
+        btnOpenDrawer: document.getElementById('btn-open-drawer'),
+        drawerCountBadge: document.getElementById('drawer-count-badge'),
+
+        viewTitle: document.getElementById('view-title'),
+        viewCharCount: document.getElementById('view-char-count'),
+        urlCountBadge: document.getElementById('url-count-badge'),
+        btnCopyContent: document.getElementById('btn-copy-content'),
+        copyContentLabel: document.getElementById('copy-content-label'),
+
+        tabPanelFormatted: document.getElementById('tab-panel-formatted'),
+        tabPanelUrls: document.getElementById('tab-panel-urls'),
+        tabPanelRaw: document.getElementById('tab-panel-raw'),
+        viewGifContainer: document.getElementById('view-gif-container'),
+        viewGifImage: document.getElementById('view-gif-image'),
+        viewGifDirectLink: document.getElementById('view-gif-direct-link'),
+        viewFormattedText: document.getElementById('view-formatted-text'),
+        extractedUrlsList: document.getElementById('extracted-urls-list'),
+        viewRawText: document.getElementById('view-raw-text'),
+
+        btnFontDec: document.getElementById('btn-font-dec'),
+        btnFontInc: document.getElementById('btn-font-inc'),
+        fontScaleLabel: document.getElementById('font-scale-label'),
+        btnOpenQr: document.getElementById('btn-open-qr'),
+        btnDownloadTxt: document.getElementById('btn-download-txt'),
+        btnSharePost: document.getElementById('btn-share-post'),
+        btnOpenReport: document.getElementById('btn-open-report'),
+        btnSwitchToCreate: document.getElementById('btn-switch-to-create'),
+
+        createForm: document.getElementById('create-post-form'),
+        btnBackToView: document.getElementById('btn-back-to-view'),
+        inputTitle: document.getElementById('input-post-title'),
+        inputAuthor: document.getElementById('input-post-author'),
+        inputExpiry: document.getElementById('input-post-expiry'),
+        inputGif: document.getElementById('input-post-gif'),
+        btnClearGif: document.getElementById('btn-clear-gif'),
+        inputContent: document.getElementById('input-post-content'),
+        editorCharCounter: document.getElementById('editor-char-counter'),
+
+        drawerOverlay: document.getElementById('history-drawer-overlay'),
+        btnCloseDrawer: document.getElementById('btn-close-drawer'),
+        btnDrawerNewPost: document.getElementById('btn-drawer-new-post'),
+        savedPostsList: document.getElementById('saved-posts-list'),
+        btnResetDemo: document.getElementById('btn-reset-demo'),
+
+        qrModal: document.getElementById('qr-modal'),
+        btnCloseQr: document.getElementById('btn-close-qr'),
+        qrCanvas: document.getElementById('qr-canvas'),
+        qrUrlLabel: document.getElementById('qr-url-label'),
+        btnCopyQrUrl: document.getElementById('btn-copy-qr-url'),
+
+        reportModal: document.getElementById('report-modal'),
+        reportPostCode: document.getElementById('report-post-code'),
+        btnCloseReport: document.getElementById('btn-close-report'),
+        btnCancelReport: document.getElementById('btn-cancel-report'),
+        btnSubmitReport: document.getElementById('btn-submit-report'),
+
+        toastBox: document.getElementById('toast-box'),
+        toastIcon: document.getElementById('toast-icon'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      /* -------------------------------------------------------------------
+         PENYIMPANAN & MIGRASI DATA LOCALSTORAGE
+      ------------------------------------------------------------------- */
+      function parsePostsArray(rawJson) {
+        if (!rawJson) return null;
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((item) => ({
+              id: String(item.id || generateCode(6)),
+              title: typeof item.title === 'string' && item.title.trim() ? item.title.trim() : 'Tanpa Judul',
+              content: typeof item.content === 'string' ? item.content : '',
+              gifUrl: typeof item.gifUrl === 'string' ? item.gifUrl : '',
+              createdAt: item.createdAt || formatTimestamp(new Date()),
+              expiry: item.expiry || '1 minggu dari sekarang',
+              author: item.author && item.author.trim() ? item.author.trim() : 'Tamu / Anonim',
+              glow: GLOW_THEMES.some((g) => g.id === item.glow) ? item.glow : 'indigo',
+              views: Number.isFinite(Number(item.views)) ? Number(item.views) : 0,
+            }));
+          }
+        } catch (err) {
+          console.warn('Gagal mengurai data postingan:', err);
+        }
+        return null;
+      }
+
+      function loadPostsWithMigration() {
+        try {
+          const primaryRaw = localStorage.getItem(PRIMARY_STORAGE_KEY);
+          const primaryList = parsePostsArray(primaryRaw);
+          if (primaryList) {
+            return primaryList;
+          }
+
+          for (let i = 0; i < LEGACY_STORAGE_KEYS.length; i++) {
+            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEYS[i]);
+            const legacyList = parsePostsArray(legacyRaw);
+            if (legacyList) {
+              localStorage.setItem(PRIMARY_STORAGE_KEY, JSON.stringify(legacyList));
+              return legacyList;
+            }
+          }
+        } catch (err) {
+          console.warn('Akses localStorage tidak tersedia:', err);
+        }
+        return [{ ...DEFAULT_POST }];
+      }
+
+      function savePosts() {
+        try {
+          localStorage.setItem(PRIMARY_STORAGE_KEY, JSON.stringify(posts));
+        } catch (err) {
+          console.warn('Gagal menyimpan ke localStorage:', err);
+        }
+        els.drawerCountBadge.textContent = String(posts.length);
+      }
+
+      function getActivePost() {
+        return posts.find((p) => p.id === activePostId) || posts[0];
+      }
+
+      function buildPostUrl(postId) {
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        return `${baseUrl}#${encodeURIComponent(postId)}`;
+      }
+
+      function generateCode(length) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+        let out = '';
+        for (let i = 0; i < length; i++) {
+          out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return out;
+      }
+
+      function formatTimestamp(dateObj) {
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const dayName = days[dateObj.getDay()];
+        const monthName = months[dateObj.getMonth()];
+        const day = dateObj.getDate();
+        const year = dateObj.getFullYear();
+
+        let hour = dateObj.getHours();
+        const minute = String(dateObj.getMinutes()).padStart(2, '0');
+        const period = hour >= 12 ? 'PM' : 'AM';
+        hour = hour % 12 || 12;
+
+        return `${dayName}, ${monthName} ${day}, ${year} ${hour}:${minute} ${period}`;
+      }
+
+      /* -------------------------------------------------------------------
+         TOAST & SALIN KE CLIPBOARD
+      ------------------------------------------------------------------- */
+      function showToast(message, icon) {
+        els.toastIcon.textContent = icon || '✨';
+        els.toastMessage.textContent = message;
+        els.toastBox.classList.remove('hidden');
+        els.toastBox.classList.add('flex');
+
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toastBox.classList.add('hidden');
+          els.toastBox.classList.remove('flex');
+        }, 2600);
+      }
+
+      function copyToClipboard(text, successMessage) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.top = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+
+        if (copied) {
+          showToast(successMessage, '📋');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMessage, '📋'))
+            .catch(() => showToast('Gagal menyalin secara otomatis.', '⚠️'));
+        } else {
+          showToast('Salin teks secara manual.', 'ℹ️');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         PEMFORMATAN TEKS & EKSTRAKSI URL
+      ------------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function extractUrls(text) {
+        if (!text) return [];
+        const found = text.match(/https?:\/\/[^\s<>"']+/gi);
+        return found ? Array.from(new Set(found)) : [];
+      }
+
+      function renderLinkifiedText(rawText) {
+        const safe = escapeHtml(rawText || '');
+        return safe.replace(/(https?:\/\/[^\s<>"']+)/gi, function (url) {
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="content-link">${url}</a>`;
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         TEMA TERANG / GELAP & GLOW
+      ------------------------------------------------------------------- */
+      function applyThemeMode(mode) {
+        const isLight = mode === 'light';
+        document.documentElement.classList.toggle('dark', !isLight);
+        els.iconSun.classList.toggle('hidden', isLight);
+        els.iconMoon.classList.toggle('hidden', !isLight);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
+        } catch (_) {}
+      }
+
+      function applyGlowTheme(glowId) {
+        const themeObj = GLOW_THEMES.find((g) => g.id === glowId) || GLOW_THEMES[0];
+        document.documentElement.setAttribute('data-glow', themeObj.id);
+      }
+
+      /* -------------------------------------------------------------------
+         RENDER HALAMAN POSTINGAN
+      ------------------------------------------------------------------- */
+      function renderPostView() {
+        const post = getActivePost();
+        if (!post) return;
+
+        applyGlowTheme(post.glow);
+
+        els.viewTitle.textContent = post.title && post.title.trim() ? post.title.trim() : 'Tanpa Judul';
+        const length = (post.content || '').length;
+        els.viewCharCount.innerHTML = `${length} karakter`;
+
+        const urls = extractUrls(post.content);
+        if (post.gifUrl && post.gifUrl.trim() && !urls.includes(post.gifUrl.trim())) {
+          urls.unshift(post.gifUrl.trim());
+        }
+        els.urlCountBadge.textContent = String(urls.length);
+
+        if (post.gifUrl && /^https?:\/\//i.test(post.gifUrl.trim())) {
+          const cleanGif = post.gifUrl.trim();
+          els.viewGifContainer.classList.remove('hidden');
+          els.viewGifImage.src = cleanGif;
+          els.viewGifDirectLink.href = cleanGif;
+          els.viewGifImage.onerror = function () {
+            this.onerror = null;
+            this.src = 'https://placehold.co/640x320/261E5A/E0E7FF?text=Gifhub+GIF';
+          };
+        } else {
+          els.viewGifContainer.classList.add('hidden');
+          els.viewGifImage.removeAttribute('src');
+        }
+
+        els.viewFormattedText.innerHTML = renderLinkifiedText(post.content);
+
+        els.extractedUrlsList.innerHTML = '';
+        if (urls.length === 0) {
+          els.extractedUrlsList.innerHTML = `<p class="text-xs sm:text-sm py-4 text-center" style="color: var(--text-muted);">Tidak ada URL ditemukan.</p>`;
+        } else {
+          urls.forEach(function (url, idx) {
+            const item = document.createElement('div');
+            item.className = 'meta-pill p-3 rounded-xl flex items-center justify-between gap-3';
+            item.innerHTML = `
+              <div class="min-w-0 flex items-center gap-2.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#635BFF]/20 text-[#8E9BFF] shrink-0">#${idx + 1}</span>
+                <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="content-link text-xs sm:text-sm truncate">${escapeHtml(url)}</a>
+              </div>
+              <button type="button" data-copy-url="${escapeHtml(url)}" class="px-2.5 py-1 rounded-lg bg-[#635BFF]/20 hover:bg-[#635BFF] text-[#8E9BFF] hover:text-white text-xs font-semibold shrink-0 transition">
+                Salin
+              </button>
+            `;
+            els.extractedUrlsList.appendChild(item);
+          });
+
+          els.extractedUrlsList.querySelectorAll('[data-copy-url]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              copyToClipboard(btn.getAttribute('data-copy-url'), 'URL disalin!');
+            });
+          });
+        }
+
+        els.viewRawText.textContent = post.content || '';
+
+        activateTab(currentTab);
+        applyFontSize();
+        savePosts();
+      }
+
+      function activateTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.view-tab-btn').forEach(function (btn) {
+          const active = btn.dataset.tab === tabName;
+          btn.style.backgroundColor = active ? 'var(--bg-pill-hover)' : 'transparent';
+          btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('font-medium', !active);
+        });
+
+        els.tabPanelFormatted.classList.toggle('hidden', tabName !== 'formatted');
+        els.tabPanelUrls.classList.toggle('hidden', tabName !== 'urls');
+        els.tabPanelRaw.classList.toggle('hidden', tabName !== 'raw');
+      }
+
+      function applyFontSize() {
+        els.fontScaleLabel.textContent = `${fontScale}%`;
+        els.viewFormattedText.style.fontSize = `${(16 * fontScale) / 100}px`;
+        els.viewRawText.style.fontSize = `${(14 * fontScale) / 100}px`;
+      }
+
+      /* -------------------------------------------------------------------
+         NAVIGASI MODE LIHAT <-> BUAT POSTINGAN
+      ------------------------------------------------------------------- */
+      function openViewMode() {
+        els.createSection.classList.add('hidden');
+        els.viewSection.classList.remove('hidden');
+        renderPostView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openCreateMode() {
+        els.viewSection.classList.add('hidden');
+        els.createSection.classList.remove('hidden');
+        els.inputTitle.value = '';
+        els.inputAuthor.value = '';
+        els.inputGif.value = '';
+        els.inputContent.value = '';
+        els.editorCharCounter.textContent = '0 karakter';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(function () {
+          els.inputContent.focus();
+        }, 80);
+      }
+
+      /* -------------------------------------------------------------------
+         DRAWER RIWAYAT POSTINGAN
+      ------------------------------------------------------------------- */
+      function renderHistoryList() {
+        els.savedPostsList.innerHTML = '';
+        posts.forEach(function (post) {
+          const isCurrent = post.id === activePostId;
+          const row = document.createElement('div');
+          row.className = `meta-pill p-3 rounded-2xl flex items-center justify-between gap-2 ${isCurrent ? 'ring-2 ring-[#635BFF]' : ''}`;
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'text-left min-w-0 flex-1';
+          openBtn.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-[#8E9BFF]">#${escapeHtml(post.id)}</span>
+              <span class="text-xs font-bold truncate">${escapeHtml(post.title || 'Tanpa Judul')}</span>
+            </div>
+            <p class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary);">
+              ${escapeHtml((post.content || '').slice(0, 56))}
+            </p>
+          `;
+          openBtn.addEventListener('click', function () {
+            activePostId = post.id;
+            post.views = (post.views || 0) + 1;
+            closeDrawer();
+            openViewMode();
+          });
+          row.appendChild(openBtn);
+
+          if (posts.length > 1) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.title = 'Hapus postingan';
+            delBtn.className = 'p-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/15 shrink-0';
+            delBtn.textContent = '🗑️';
+            delBtn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              posts = posts.filter(function (p) { return p.id !== post.id; });
+              if (activePostId === post.id) {
+                activePostId = posts[0].id;
+              }
+              savePosts();
+              renderHistoryList();
+              renderPostView();
+              showToast('Postingan dihapus.', '🗑️');
+            });
+            row.appendChild(delBtn);
+          }
+
+          els.savedPostsList.appendChild(row);
+        });
+      }
+
+      function openDrawer() {
+        renderHistoryList();
+        els.drawerOverlay.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        els.drawerOverlay.classList.add('hidden');
+      }
+
+      /* -------------------------------------------------------------------
+         RENDER KODE QR PADA CANVAS
+      ------------------------------------------------------------------- */
+      function renderQrCode(text) {
+        const canvas = els.qrCanvas;
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const grid = 25;
+        const cell = Math.floor(size / grid);
+        const pad = Math.floor((size - grid * cell) / 2);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        function isFinder(r, c) {
+          return (r < 7 && c < 7) || (r < 7 && c >= grid - 7) || (r >= grid - 7 && c < 7);
+        }
+
+        ctx.fillStyle = '#0A0D19';
+        for (let r = 0; r < grid; r++) {
+          for (let c = 0; c < grid; c++) {
+            if (isFinder(r, c)) continue;
+            const bits = ((r * 31 + c * 17) ^ (hash >>> ((r + c) % 16))) & 7;
+            if (bits < 3) {
+              ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+            }
+          }
+        }
+
+        function drawFinder(sr, sc) {
+          ctx.fillStyle = '#0A0D19';
+          ctx.fillRect(pad + sc * cell, pad + sr * cell, 7 * cell, 7 * cell);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(pad + (sc + 1) * cell, pad + (sr + 1) * cell, 5 * cell, 5 * cell);
+          ctx.fillStyle = '#635BFF';
+          ctx.fillRect(pad + (sc + 2) * cell, pad + (sr + 2) * cell, 3 * cell, 3 * cell);
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, grid - 7);
+        drawFinder(grid - 7, 0);
+      }
+
+      /* -------------------------------------------------------------------
+         EVENT LISTENERS
+      ------------------------------------------------------------------- */
+      function bindEvents() {
+        els.btnToggleTheme.addEventListener('click', function () {
+          const isDark = document.documentElement.classList.contains('dark');
+          applyThemeMode(isDark ? 'light' : 'dark');
+        });
+
+        els.btnBrandHome.addEventListener('click', openViewMode);
+
+        document.querySelectorAll('.view-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activateTab(btn.dataset.tab);
+          });
+        });
+
+        els.btnCopyContent.addEventListener('click', function () {
+          const post = getActivePost();
+          copyToClipboard(post.content, 'Konten postingan disalin!');
+          els.copyContentLabel.textContent = 'Tersalin!';
+          setTimeout(function () {
+            els.copyContentLabel.textContent = 'Salin Konten';
+          }, 1500);
+        });
+
+        els.btnFontDec.addEventListener('click', function () {
+          fontScale = Math.max(80, fontScale - 10);
+          applyFontSize();
+        });
+
+        els.btnFontInc.addEventListener('click', function () {
+          fontScale = Math.min(140, fontScale + 10);
+          applyFontSize();
+        });
+
+        els.btnOpenQr.addEventListener('click', function () {
+          const post = getActivePost();
+          const url = buildPostUrl(post.id);
+          els.qrUrlLabel.textContent = url;
+          renderQrCode(url);
+          els.qrModal.classList.remove('hidden');
+          els.qrModal.classList.add('flex');
+        });
+
+        els.btnCloseQr.addEventListener('click', function () {
+          els.qrModal.classList.add('hidden');
+          els.qrModal.classList.remove('flex');
+        });
+
+        els.btnCopyQrUrl.addEventListener('click', function () {
+          copyToClipboard(els.qrUrlLabel.textContent, 'Tautan QR disalin!');
+        });
+
+        els.btnDownloadTxt.addEventListener('click', function () {
+          const post = getActivePost();
+          const blob = new Blob([post.content || ''], { type: 'text/plain;charset=utf-8' });
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = `gifhub-${post.id}.txt`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(objectUrl);
+          showToast(`Mengunduh gifhub-${post.id}.txt`, '⬇️');
+        });
+
+        els.btnSharePost.addEventListener('click', function () {
+          const post = getActivePost();
+          const url = buildPostUrl(post.id);
+          if (navigator.share) {
+            navigator.share({
+              title: `${post.title || 'Tanpa Judul'} — Gifhub`,
+              text: post.content,
+              url: url,
+            }).catch(function () {});
+          } else {
+            copyToClipboard(url, 'Tautan berbagi disalin!');
+          }
+        });
+
+        els.btnOpenReport.addEventListener('click', function () {
+          const post = getActivePost();
+          els.reportPostCode.textContent = `#${post.id}`;
+          els.reportModal.classList.remove('hidden');
+          els.reportModal.classList.add('flex');
+        });
+
+        function hideReportModal() {
+          els.reportModal.classList.add('hidden');
+          els.reportModal.classList.remove('flex');
+        }
+
+        els.btnCloseReport.addEventListener('click', hideReportModal);
+        els.btnCancelReport.addEventListener('click', hideReportModal);
+        els.btnSubmitReport.addEventListener('click', function () {
+          hideReportModal();
+          showToast('Laporan terkirim ke Gifhub.', '🛡️');
+        });
+
+        els.btnSwitchToCreate.addEventListener('click', openCreateMode);
+        els.btnBackToView.addEventListener('click', openViewMode);
+
+        els.inputContent.addEventListener('input', function () {
+          els.editorCharCounter.textContent = `${els.inputContent.value.length} karakter`;
+        });
+
+        document.querySelectorAll('.quick-gif-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            els.inputGif.value = chip.dataset.quickGif;
+            showToast('URL GIF cepat terpasang.', '🎞️');
+          });
+        });
+
+        els.btnClearGif.addEventListener('click', function () {
+          els.inputGif.value = '';
+        });
+
+        document.querySelectorAll('.glow-choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedEditorGlow = btn.dataset.selectGlow;
+            applyGlowTheme(selectedEditorGlow);
+            document.querySelectorAll('.glow-choice-btn').forEach(function (item) {
+              item.classList.remove('ring-2', 'ring-white');
+            });
+            btn.classList.add('ring-2', 'ring-white');
+          });
+        });
+
+        els.createForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          const content = els.inputContent.value.trim();
+          if (!content) {
+            showToast('Isi teks atau tautan tidak boleh kosong.', '⚠️');
+            return;
+          }
+
+          let newId = generateCode(6);
+          while (posts.some(function (p) { return p.id === newId; })) {
+            newId = generateCode(6);
+          }
+
+          const newPost = {
+            id: newId,
+            title: els.inputTitle.value.trim() || 'Tanpa Judul',
+            content: content,
+            gifUrl: els.inputGif.value.trim(),
+            createdAt: formatTimestamp(new Date()),
+            expiry: els.inputExpiry.value,
+            author: els.inputAuthor.value.trim() || 'Tamu / Anonim',
+            glow: selectedEditorGlow,
+            views: 1,
+          };
+
+          posts.unshift(newPost);
+          activePostId = newId;
+          window.location.hash = `#${encodeURIComponent(newId)}`;
+          savePosts();
+          openViewMode();
+          showToast(`Postingan #${newId} dibuat di Gifhub!`, '🎉');
+        });
+
+        els.btnOpenDrawer.addEventListener('click', openDrawer);
+        els.btnCloseDrawer.addEventListener('click', closeDrawer);
+        els.drawerOverlay.addEventListener('click', function (ev) {
+          if (ev.target === els.drawerOverlay) closeDrawer();
+        });
+
+        els.btnDrawerNewPost.addEventListener('click', function () {
+          closeDrawer();
+          openCreateMode();
+        });
+
+        els.btnResetDemo.addEventListener('click', function () {
+          posts = [{ ...DEFAULT_POST }];
+          activePostId = DEFAULT_POST.id;
+          savePosts();
+          renderHistoryList();
+          openViewMode();
+          showToast('Data default Gifhub dipulihkan.', '🔄');
+        });
+
+        window.addEventListener('hashchange', function () {
+          const hashCode = decodeURIComponent(window.location.hash.replace(/^#/, '')).trim();
+          if (!hashCode) return;
+          const matched = posts.find(function (p) { return p.id === hashCode; });
+          if (matched) {
+            activePostId = matched.id;
+            matched.views = (matched.views || 0) + 1;
+            openViewMode();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        let savedTheme = 'dark';
+        try {
+          savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+        } catch (_) {}
+        applyThemeMode(savedTheme);
+
+        const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, '')).trim();
+        if (initialHash) {
+          const found = posts.find(function (p) { return p.id === initialHash; });
+          if (found) {
+            activePostId = found.id;
+          }
+        }
+
+        bindEvents();
+        renderPostView();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
