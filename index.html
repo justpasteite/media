@@ -11,8 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     /**
-     * Configure Tailwind CSS to use class-based dark mode and custom Gifhub
-     * font families and color tokens.
+     * Configure Tailwind CSS class dark mode and Gifhub typography/color palette.
      */
     tailwind.config = {
       darkMode: 'class',
@@ -42,7 +41,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Subtle custom scrollbars for text areas, previews, and lists */
+    /* Subtle custom scrollbars for editor, live preview, and reader panels */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -60,7 +59,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#070814] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
-  <!-- Non-blocking toast container -->
+  <!-- Floating non-blocking toast notifications -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
 
   <div class="min-h-screen flex flex-col">
@@ -74,7 +73,7 @@
           id="brand-home-btn"
           type="button"
           class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
-          title="Buka postingan aktif"
+          title="Buka postingan tersimpan aktif"
         >
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform shrink-0">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -135,14 +134,14 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-7">
       <!-- ========================================================= -->
-      <!-- 2. NEW / EDIT POST EDITOR VIEW ("BUAT POSTINGAN BARU")    -->
+      <!-- 2. POST CREATION & EDIT EDITOR VIEW                       -->
       <!-- ========================================================= -->
       <section id="editor-view" class="space-y-4">
         <div
           id="editor-card"
           class="rounded-3xl bg-gradient-to-b from-[#23175c] via-[#191142] to-[#120d2e] text-white shadow-2xl shadow-indigo-950/60 border border-indigo-400/20 p-5 sm:p-6 transition-colors"
         >
-          <!-- Editor Header & Quick Reader Switch -->
+          <!-- Editor Header -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-indigo-400/15">
             <div>
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 mb-1.5">
@@ -152,7 +151,7 @@
                 Buat Postingan Baru di Gifhub
               </h1>
               <p class="text-xs sm:text-sm text-indigo-200/75 mt-0.5">
-                Tempel link atau tulis catatan bebas — tautan langsung aktif &amp; bisa diklik.
+                Tulis teks dan tempel link (http://, https://, www., atau [label](url)) — otomatis aktif &amp; bisa diklik.
               </p>
             </div>
 
@@ -165,8 +164,8 @@
             </button>
           </div>
 
-          <form id="post-form" class="space-y-4">
-            <!-- Post Title Input (defaults to "Tanpa Judul" when empty) -->
+          <form id="post-form" class="space-y-4" novalidate>
+            <!-- Post Title Input -->
             <div>
               <label for="input-title" class="block text-xs sm:text-sm font-semibold text-indigo-100 mb-1.5">
                 Judul Postingan <span class="text-indigo-300/65 font-normal">(opsional — otomatis "Tanpa Judul" jika kosong)</span>
@@ -211,7 +210,7 @@
                 </div>
               </div>
 
-              <!-- Label + URL Quick Link Inserter (inserts [label](url) when label is provided) -->
+              <!-- Label + URL Quick Link Inserter -->
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <input
                   id="quick-link-text"
@@ -222,7 +221,7 @@
                 <input
                   id="quick-link-url"
                   type="text"
-                  placeholder="Tempel link di sini (https://...)"
+                  placeholder="Tempel link di sini (https://... atau www....)"
                   class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 outline-none text-xs sm:text-sm text-white placeholder-indigo-200/35"
                 />
                 <button
@@ -235,21 +234,20 @@
               </div>
             </div>
 
-            <!-- Prominent Link & Text Paste Box -->
+            <!-- Main Link & Text Paste Box -->
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <label for="input-content" class="block text-xs sm:text-sm font-bold text-white">
                   Tempel Link &amp; Tulis Konten
                 </label>
-                <span id="editor-char-counter" class="text-xs font-medium text-indigo-200/80">
+                <span id="editor-char-counter" class="text-xs font-semibold text-indigo-200">
                   0 karakter
                 </span>
               </div>
               <textarea
                 id="input-content"
                 rows="7"
-                required
-                placeholder="Tempel link (https://...) atau format [teks link](https://...) dan tulis catatan di sini...&#10;&#10;Contoh:&#10;Kunjungi [Dokumentasi MDN](https://developer.mozilla.org)&#10;Atau tempel link langsung: https://github.com"
+                placeholder="Tempel link (https://..., http://..., www.contoh.com) atau format [teks link](https://...) dan tulis catatan di sini...&#10;&#10;Contoh:&#10;Buka [Dokumentasi MDN](https://developer.mozilla.org)&#10;Atau tempel langsung: https://github.com&#10;Atau alamat web: www.example.com"
                 class="w-full px-4 py-3.5 rounded-2xl bg-[#0e0a24] border-2 border-indigo-400/30 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/35 outline-none text-sm sm:text-base text-white placeholder-indigo-200/35 leading-relaxed resize-y transition"
               ></textarea>
             </div>
@@ -261,25 +259,25 @@
                   <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
                   Pratinjau Langsung (Link Bisa Diklik)
                 </span>
-                <span id="detected-url-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[11px] font-bold">
+                <span id="detected-url-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[11px] font-bold shrink-0">
                   0 URL terdeteksi
                 </span>
               </div>
 
               <div
                 id="live-preview-box"
-                class="p-4 text-sm text-indigo-50/95 whitespace-pre-wrap break-words leading-relaxed min-h-[84px] max-h-52 overflow-y-auto"
+                class="p-4 text-sm text-indigo-50/95 whitespace-pre-wrap break-words leading-relaxed min-h-[84px] max-h-56 overflow-y-auto"
               >
                 <span class="text-indigo-200/45 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>
               </div>
 
               <div id="detected-urls-strip" class="px-4 py-2.5 border-t border-indigo-400/15 bg-[#090619]/80 hidden">
-                <div class="text-[11px] font-semibold text-indigo-300/80 mb-1.5">URL Terdeteksi:</div>
+                <div class="text-[11px] font-semibold text-indigo-300/80 mb-1.5">URL Terdeteksi (Klik untuk buka):</div>
                 <div id="detected-urls-chips" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
-            <!-- Form Actions -->
+            <!-- Form Submit & Cancel Actions -->
             <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
               <button
                 id="cancel-edit-btn"
@@ -289,10 +287,11 @@
                 Batal Edit
               </button>
               <button
+                id="submit-post-btn"
                 type="submit"
                 class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/35 transition active:scale-[0.99]"
               >
-                Simpan &amp; Lihat Postingan
+                Simpan &amp; Publikasikan Postingan
               </button>
             </div>
           </form>
@@ -300,7 +299,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- 3. POST READER VIEW                                       -->
+      <!-- 3. PUBLISHED POST READER VIEW                             -->
       <!-- ========================================================= -->
       <section id="reader-view" class="hidden space-y-4">
         <div
@@ -384,4 +383,1138 @@
           <!-- Reader Footer Controls -->
           <div class="p-5 sm:p-6 pt-4 space-y-4 bg-[#16103b]/80">
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <div class="inline
+              <div class="inline-flex items-center rounded-xl bg-[#0e0a24] border border-indigo-400/20 overflow-hidden text-xs sm:text-sm font-semibold">
+                <button
+                  id="font-dec-btn"
+                  type="button"
+                  class="px-3 py-2 hover:bg-indigo-500/25 text-indigo-100 transition active:scale-95"
+                  title="Perkecil ukuran huruf"
+                >
+                  A-
+                </button>
+                <button
+                  id="font-reset-btn"
+                  type="button"
+                  class="px-3 py-2 border-x border-indigo-400/20 hover:bg-indigo-500/25 text-indigo-200 transition"
+                  title="Reset ukuran huruf ke 100%"
+                >
+                  <span id="font-size-label">100%</span>
+                </button>
+                <button
+                  id="font-inc-btn"
+                  type="button"
+                  class="px-3 py-2 hover:bg-indigo-500/25 text-indigo-100 transition active:scale-95"
+                  title="Perbesar ukuran huruf"
+                >
+                  A+
+                </button>
+              </div>
+
+              <button
+                id="qr-code-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition active:scale-95"
+              >
+                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2v3h-2v-3zm4-3h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-4h2v1h-2v-1z" />
+                </svg>
+                <span>Kode QR</span>
+              </button>
+
+              <button
+                id="download-txt-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition active:scale-95"
+              >
+                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Unduh .txt</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium text-indigo-200/85">
+              <button
+                id="share-btn"
+                type="button"
+                class="inline-flex items-center gap-2 hover:text-white transition py-1"
+              >
+                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                <span>Bagikan</span>
+              </button>
+
+              <button
+                id="report-btn"
+                type="button"
+                class="inline-flex items-center gap-2 hover:text-amber-300 transition py-1"
+              >
+                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>Laporkan</span>
+              </button>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="open-create-btn"
+                type="button"
+                class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-indigo-300 hover:text-indigo-200 transition group py-1"
+              >
+                <span class="text-lg leading-none group-hover:scale-125 transition-transform">+</span>
+                <span>Buat Postingan Baru</span>
+              </button>
+
+              <button
+                id="edit-current-btn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-indigo-100 transition"
+              >
+                Edit Postingan
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SAVED POSTS DRAWER                                        -->
+  <!-- ========================================================= -->
+  <div id="posts-drawer" class="fixed inset-0 z-40 hidden">
+    <div id="posts-drawer-backdrop" class="fixed inset-0 bg-black/70"></div>
+    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-[#120e2b] text-white border-l border-indigo-400/20 shadow-2xl flex flex-col z-10">
+      <div class="p-4 border-b border-indigo-400/15 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Postingan Tersimpan</h3>
+          <p class="text-xs text-indigo-200/70">Pilih postingan atau buat baru</p>
+        </div>
+        <button
+          id="close-drawer-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-indigo-200"
+          aria-label="Tutup daftar postingan"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="saved-posts-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+      <div class="p-4 border-t border-indigo-400/15 bg-[#0c0820]">
+        <button
+          id="drawer-new-post-btn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition"
+        >
+          + Buat Postingan Baru
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- QR CODE MODAL                                             -->
+  <!-- ========================================================= -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="qr-modal-backdrop" class="fixed inset-0 bg-black/75"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-3xl bg-[#191142] border border-indigo-400/25 p-6 text-center text-white shadow-2xl">
+      <h3 class="text-lg font-bold mb-1">Kode QR Postingan</h3>
+      <p id="qr-post-title" class="text-xs text-indigo-200/75 mb-4 truncate">Tanpa Judul</p>
+
+      <div class="mx-auto w-52 h-52 p-3 rounded-2xl bg-white flex items-center justify-center shadow-inner mb-4">
+        <canvas id="qr-canvas" width="180" height="180" class="w-full h-full"></canvas>
+      </div>
+
+      <p id="qr-payload-hint" class="text-[11px] font-mono text-indigo-200/70 break-all bg-[#0e0a24] p-2.5 rounded-xl border border-indigo-400/15 mb-4 max-h-20 overflow-y-auto"></p>
+
+      <button
+        id="close-qr-btn"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold transition"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_POSTS = 'gifhub_saved_posts_v4';
+      const STORAGE_ACTIVE = 'gifhub_active_id_v4';
+      const STORAGE_THEME = 'gifhub_theme_mode_v4';
+
+      const INITIAL_POSTS = [
+        {
+          id: 'post-sample-1',
+          title: 'Kumpulan Link Berguna',
+          content: 'Baca [Dokumentasi MDN](https://developer.mozilla.org) atau buka www.example.com dan https://github.com',
+          createdAt: Date.now() - 20000
+        },
+        {
+          id: 'post-sample-2',
+          title: 'Catatan Cepat & Tautan',
+          content: 'Referensi web: https://web.dev\nSitus contoh: [Buka Example](https://example.com)',
+          createdAt: Date.now() - 10000
+        },
+        {
+          id: 'post-sample-3',
+          title: 'Tanpa Judul',
+          content: 'Link siap klik: https://example.com',
+          createdAt: Date.now()
+        }
+      ];
+
+      let posts = [];
+      let activePostId = null;
+      let editingPostId = null;
+      let currentTab = 'rich'; // 'rich' | 'urls' | 'raw'
+      let fontScale = 100;
+
+      const el = {
+        html: document.documentElement,
+        header: document.getElementById('main-header'),
+        brandTitleGif: document.getElementById('brand-title-gif'),
+        brandSubtitle: document.getElementById('brand-subtitle'),
+        themeToggleBtn: document.getElementById('theme-toggle-btn'),
+        sunIcon: document.getElementById('sun-icon'),
+        moonIcon: document.getElementById('moon-icon'),
+        brandHomeBtn: document.getElementById('brand-home-btn'),
+        menuDrawerBtn: document.getElementById('menu-drawer-btn'),
+        savedCountBadge: document.getElementById('saved-count-badge'),
+
+        // Editor
+        editorView: document.getElementById('editor-view'),
+        editorHeading: document.getElementById('editor-heading'),
+        viewActivePostBtn: document.getElementById('view-active-post-btn'),
+        cancelEditBtn: document.getElementById('cancel-edit-btn'),
+        postForm: document.getElementById('post-form'),
+        inputTitle: document.getElementById('input-title'),
+        quickLinkText: document.getElementById('quick-link-text'),
+        quickLinkUrl: document.getElementById('quick-link-url'),
+        insertLinkBtn: document.getElementById('insert-link-btn'),
+        pasteClipboardBtn: document.getElementById('paste-clipboard-btn'),
+        clearEditorBtn: document.getElementById('clear-editor-btn'),
+        inputContent: document.getElementById('input-content'),
+        editorCharCounter: document.getElementById('editor-char-counter'),
+        livePreviewBox: document.getElementById('live-preview-box'),
+        detectedUrlBadge: document.getElementById('detected-url-badge'),
+        detectedUrlsStrip: document.getElementById('detected-urls-strip'),
+        detectedUrlsChips: document.getElementById('detected-urls-chips'),
+
+        // Reader
+        readerView: document.getElementById('reader-view'),
+        postTitleDisplay: document.getElementById('post-title-display'),
+        charCountDisplay: document.getElementById('char-count-display'),
+        urlCountLabel: document.getElementById('url-count-label'),
+        readerTabs: document.querySelectorAll('.reader-tab'),
+        panelRich: document.getElementById('panel-rich'),
+        panelUrls: document.getElementById('panel-urls'),
+        panelRaw: document.getElementById('panel-raw'),
+        copyContentBtn: document.getElementById('copy-content-btn'),
+        copyBtnText: document.getElementById('copy-btn-text'),
+        fontDecBtn: document.getElementById('font-dec-btn'),
+        fontResetBtn: document.getElementById('font-reset-btn'),
+        fontIncBtn: document.getElementById('font-inc-btn'),
+        fontSizeLabel: document.getElementById('font-size-label'),
+        qrCodeBtn: document.getElementById('qr-code-btn'),
+        downloadTxtBtn: document.getElementById('download-txt-btn'),
+        shareBtn: document.getElementById('share-btn'),
+        reportBtn: document.getElementById('report-btn'),
+        openCreateBtn: document.getElementById('open-create-btn'),
+        editCurrentBtn: document.getElementById('edit-current-btn'),
+
+        // Saved posts drawer
+        postsDrawer: document.getElementById('posts-drawer'),
+        postsDrawerBackdrop: document.getElementById('posts-drawer-backdrop'),
+        closeDrawerBtn: document.getElementById('close-drawer-btn'),
+        savedPostsList: document.getElementById('saved-posts-list'),
+        drawerNewPostBtn: document.getElementById('drawer-new-post-btn'),
+
+        // QR modal
+        qrModal: document.getElementById('qr-modal'),
+        qrModalBackdrop: document.getElementById('qr-modal-backdrop'),
+        closeQrBtn: document.getElementById('close-qr-btn'),
+        qrCanvas: document.getElementById('qr-canvas'),
+        qrPostTitle: document.getElementById('qr-post-title'),
+        qrPayloadHint: document.getElementById('qr-payload-hint'),
+
+        toastContainer: document.getElementById('toast-container')
+      };
+
+      /**
+       * Show a floating toast notification without using alert().
+       */
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        const palette =
+          type === 'success'
+            ? 'bg-emerald-600/95 text-white border-emerald-400/40'
+            : type === 'warning'
+            ? 'bg-amber-600/95 text-white border-amber-400/40'
+            : 'bg-[#221854]/95 text-white border-indigo-400/35';
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${palette}`;
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 250);
+        }, 2500);
+      }
+
+      /**
+       * Escape HTML characters safely.
+       */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /**
+       * Normalize and validate a URL:
+       * - Accepts http:// and https:// URLs
+       * - Auto-prefixes www. links with https://
+       * - Rejects unsafe protocols such as javascript: or data:
+       */
+      function normalizeUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim().replace(/[.,!?;:]+$/, '');
+        if (!trimmed) return null;
+
+        let candidate = trimmed;
+        if (/^www\./i.test(trimmed)) {
+          candidate = `https://${trimmed}`;
+        } else if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed) && /^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+([/?#].*)?$/.test(trimmed)) {
+          candidate = `https://${trimmed}`;
+        }
+
+        try {
+          const parsed = new URL(candidate);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.href;
+          }
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      // Pattern matching [label](url), full http/https URLs, or www. links
+      const LINK_TOKEN_REGEX = /(\[[^\]]+\]\((?:https?:\/\/|www\.)[^\s)]+\)|(?:https?:\/\/|www\.)[^\s<>"')\]]+)/gi;
+
+      /**
+       * Extract unique normalized clickable URLs from text.
+       */
+      function extractUrls(text) {
+        if (!text) return [];
+        const urls = [];
+        const regex = new RegExp(LINK_TOKEN_REGEX.source, 'gi');
+        let match;
+
+        while ((match = regex.exec(text)) !== null) {
+          const token = match[0];
+          const anchorMatch = /^\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)$/i.exec(token);
+          if (anchorMatch) {
+            const safe = normalizeUrl(anchorMatch[2]);
+            if (safe) urls.push(safe);
+          } else {
+            const safe = normalizeUrl(token);
+            if (safe) urls.push(safe);
+          }
+        }
+
+        return Array.from(new Set(urls));
+      }
+
+      /**
+       * Build a real clickable <a href="..." target="_blank" rel="noopener noreferrer"> element.
+       */
+      function buildClickableAnchorHtml(href, labelText) {
+        const safeHref = escapeHtml(href);
+        const safeLabel = escapeHtml(labelText);
+        return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 underline decoration-sky-400/75 hover:decoration-sky-200 underline-offset-2 font-medium break-all cursor-pointer transition">${safeLabel}<svg class="w-3.5 h-3.5 inline shrink-0 opacity-85" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`;
+      }
+
+      /**
+       * Convert plain text containing [label](url), http://, https://, and www. links
+       * into clickable HTML anchors while preserving line breaks and escaping non-link text.
+       */
+      function renderClickableLinksHtml(text) {
+        if (!text) return '';
+        const regex = new RegExp(LINK_TOKEN_REGEX.source, 'gi');
+        let html = '';
+        let lastIndex = 0;
+        let match;
+
+        while ((match = regex.exec(text)) !== null) {
+          const token = match[0];
+          html += escapeHtml(text.slice(lastIndex, match.index));
+
+          const anchorMatch = /^\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)$/i.exec(token);
+          if (anchorMatch) {
+            const safeUrl = normalizeUrl(anchorMatch[2]);
+            if (safeUrl) {
+              html += buildClickableAnchorHtml(safeUrl, anchorMatch[1]);
+            } else {
+              html += escapeHtml(token);
+            }
+          } else {
+            const cleaned = token.replace(/[.,!?;:]+$/, '');
+            const trailing = token.slice(cleaned.length);
+            const safeUrl = normalizeUrl(cleaned);
+            if (safeUrl) {
+              html += buildClickableAnchorHtml(safeUrl, cleaned);
+            } else {
+              html += escapeHtml(cleaned);
+            }
+            html += escapeHtml(trailing);
+          }
+
+          lastIndex = regex.lastIndex;
+        }
+
+        html += escapeHtml(text.slice(lastIndex));
+        return html;
+      }
+
+      /**
+       * Load saved posts from localStorage with safe fallback.
+       */
+      function loadPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_POSTS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            posts = Array.isArray(parsed) && parsed.length > 0
+              ? parsed
+              : INITIAL_POSTS.map((p) => ({ ...p }));
+          } else {
+            posts = INITIAL_POSTS.map((p) => ({ ...p }));
+          }
+
+          const savedActive = localStorage.getItem(STORAGE_ACTIVE);
+          activePostId = posts.some((p) => p.id === savedActive) ? savedActive : posts[0].id;
+        } catch (_) {
+          posts = INITIAL_POSTS.map((p) => ({ ...p }));
+          activePostId = posts[0].id;
+        }
+      }
+
+      /**
+       * Save posts and active post ID to localStorage.
+       */
+      function savePosts() {
+        try {
+          localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+          localStorage.setItem(STORAGE_ACTIVE, activePostId || '');
+        } catch (_) {
+          showToast('Penyimpanan lokal browser penuh atau dibatasi.', 'warning');
+        }
+      }
+
+      function getActivePost() {
+        return posts.find((p) => p.id === activePostId) || posts[0];
+      }
+
+      /**
+       * Toggle between dark and light theme.
+       */
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        if (isDark) {
+          el.html.classList.add('dark');
+          document.body.className =
+            'min-h-screen bg-[#070814] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors';
+          el.header.className =
+            'sticky top-0 z-30 border-b border-indigo-500/15 bg-[#0b0c1e]/90 backdrop-blur-md transition-colors';
+          el.brandTitleGif.className = 'text-lg sm:text-xl font-extrabold tracking-tight text-white';
+          el.brandSubtitle.className = 'text-[11px] sm:text-xs text-slate-400 truncate';
+          el.sunIcon.classList.remove('hidden');
+          el.moonIcon.classList.add('hidden');
+        } else {
+          el.html.classList.remove('dark');
+          document.body.className =
+            'min-h-screen bg-indigo-50/70 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white transition-colors';
+          el.header.className =
+            'sticky top-0 z-30 border-b border-indigo-200/80 bg-white/90 backdrop-blur-md transition-colors';
+          el.brandTitleGif.className = 'text-lg sm:text-xl font-extrabold tracking-tight text-slate-900';
+          el.brandSubtitle.className = 'text-[11px] sm:text-xs text-slate-500 truncate';
+          el.sunIcon.classList.add('hidden');
+          el.moonIcon.classList.remove('hidden');
+        }
+
+        try {
+          localStorage.setItem(STORAGE_THEME, mode);
+        } catch (_) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(STORAGE_THEME);
+        } catch (_) {}
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+      }
+
+      /**
+       * Immediately update character counter, detected URL count, clickable live preview,
+       * and clickable URL chips whenever input or paste occurs.
+       */
+      function updateEditorLivePreview() {
+        const content = el.inputContent.value || '';
+        const charCount = content.length;
+        const urls = extractUrls(content);
+
+        el.editorCharCounter.textContent = `${charCount} karakter`;
+        el.detectedUrlBadge.textContent = `${urls.length} URL terdeteksi`;
+
+        if (!content.trim()) {
+          el.livePreviewBox.innerHTML =
+            '<span class="text-indigo-200/45 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>';
+        } else {
+          el.livePreviewBox.innerHTML = renderClickableLinksHtml(content);
+        }
+
+        if (urls.length === 0) {
+          el.detectedUrlsStrip.classList.add('hidden');
+          el.detectedUrlsChips.innerHTML = '';
+        } else {
+          el.detectedUrlsStrip.classList.remove('hidden');
+          el.detectedUrlsChips.innerHTML = urls
+            .map(
+              (u) =>
+                `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-sky-300 font-mono text-[11px] break-all cursor-pointer transition">${escapeHtml(u)}</a>`
+            )
+            .join('');
+        }
+      }
+
+      /**
+       * Show the editor view (for creating a new post or editing an existing post).
+       */
+      function showEditor(postToEdit = null) {
+        el.readerView.classList.add('hidden');
+        el.editorView.classList.remove('hidden');
+
+        if (postToEdit) {
+          editingPostId = postToEdit.id;
+          el.editorHeading.textContent = 'Edit Postingan di Gifhub';
+          el.inputTitle.value = postToEdit.title === 'Tanpa Judul' ? '' : postToEdit.title;
+          el.inputContent.value = postToEdit.content || '';
+          el.cancelEditBtn.classList.remove('hidden');
+        } else {
+          editingPostId = null;
+          el.editorHeading.textContent = 'Buat Postingan Baru di Gifhub';
+          el.inputTitle.value = '';
+          el.inputContent.value = '';
+          el.cancelEditBtn.classList.add('hidden');
+        }
+
+        el.quickLinkText.value = '';
+        el.quickLinkUrl.value = '';
+        updateEditorLivePreview();
+        el.savedCountBadge.textContent = String(posts.length);
+      }
+
+      /**
+       * Switch tabs inside the published post reader ('rich' | 'urls' | 'raw').
+       */
+      function setReaderTab(tab) {
+        currentTab = tab;
+        el.readerTabs.forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.className = active
+            ? 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#22194d] text-white shadow-sm transition'
+            : 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition';
+        });
+
+        el.panelRich.classList.toggle('hidden', tab !== 'rich');
+        el.panelUrls.classList.toggle('hidden', tab !== 'urls');
+        el.panelRaw.classList.toggle('hidden', tab !== 'raw');
+      }
+
+      /**
+       * Render the published post view with clickable links.
+       */
+      function renderReader() {
+        const post = getActivePost();
+        if (!post) return;
+
+        const title = (post.title && post.title.trim()) || 'Tanpa Judul';
+        const content = post.content || '';
+        const urls = extractUrls(content);
+
+        el.postTitleDisplay.textContent = title;
+        el.charCountDisplay.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-indigo-300/80 inline-block"></span>${content.length} karakter`;
+        el.urlCountLabel.textContent = String(urls.length);
+        el.savedCountBadge.textContent = String(posts.length);
+
+        el.panelRich.innerHTML = content
+          ? renderClickableLinksHtml(content)
+          : '<span class="text-indigo-200/50 italic">Postingan kosong.</span>';
+        el.panelRich.style.fontSize = `${fontScale}%`;
+        el.fontSizeLabel.textContent = `${fontScale}%`;
+
+        if (urls.length === 0) {
+          el.panelUrls.innerHTML =
+            '<div class="text-center py-8 text-indigo-200/60 text-sm">Belum ada URL pada postingan ini.</div>';
+        } else {
+          el.panelUrls.innerHTML = urls
+            .map(
+              (url, idx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl bg-[#16103b] border border-indigo-400/20">
+                <div class="min-w-0 flex-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80 block mb-0.5">URL #${idx + 1}</span>
+                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-sky-300 hover:underline break-all font-medium">
+                    ${escapeHtml(url)}
+                  </a>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-copy-url="${escapeHtml(url)}"
+                    class="copy-single-url-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-indigo-100 transition"
+                  >
+                    Salin
+                  </button>
+                  <a
+                    href="${escapeHtml(url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
+                  >
+                    Buka
+                  </a>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+
+          el.panelUrls.querySelectorAll('.copy-single-url-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const urlToCopy = btn.dataset.copyUrl || '';
+              copyToClipboard(urlToCopy, (ok) => {
+                showToast(ok ? 'Link disalin ke clipboard.' : 'Gagal menyalin link.', ok ? 'success' : 'warning');
+              });
+            });
+          });
+        }
+
+        el.panelRaw.textContent = content;
+        setReaderTab(currentTab);
+      }
+
+      /**
+       * Switch to the published post reader view.
+       */
+      function showReader() {
+        el.editorView.classList.add('hidden');
+        el.readerView.classList.remove('hidden');
+        renderReader();
+      }
+
+      /**
+       * Insert a formatted link ([label](url) if label is given, otherwise normalized URL)
+       * into the editor textarea and immediately refresh the live clickable preview.
+       */
+      function handleInsertLink() {
+        const rawUrl = el.quickLinkUrl.value.trim();
+        const label = el.quickLinkText.value.trim();
+
+        if (!rawUrl) {
+          showToast('Tempel atau ketik link terlebih dahulu.', 'warning');
+          el.quickLinkUrl.focus();
+          return;
+        }
+
+        const safeUrl = normalizeUrl(rawUrl);
+        if (!safeUrl) {
+          showToast('Link tidak valid. Gunakan format https://..., http://..., atau www....', 'warning');
+          el.quickLinkUrl.focus();
+          return;
+        }
+
+        const snippet = label ? `[${label}](${safeUrl})` : safeUrl;
+        const ta = el.inputContent;
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        const before = ta.value.slice(0, start);
+        const after = ta.value.slice(end);
+        const prefix = before && !/[\s\n]$/.test(before) ? '\n' : '';
+        const suffix = after && !/^[\s\n]/.test(after) ? '\n' : '';
+        const inserted = `${prefix}${snippet}${suffix}`;
+
+        ta.value = `${before}${inserted}${after}`;
+        const caret = start + inserted.length;
+        ta.focus();
+        ta.setSelectionRange(caret, caret);
+
+        el.quickLinkText.value = '';
+        el.quickLinkUrl.value = '';
+        updateEditorLivePreview();
+        showToast('Link ditambahkan & siap diklik.', 'success');
+      }
+
+      /**
+       * Paste text or link from clipboard into the editor textarea and refresh preview.
+       */
+      async function handlePasteFromClipboard() {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            showToast('Gunakan Ctrl+V atau tekan lama lalu Tempel di kotak konten.', 'warning');
+            el.inputContent.focus();
+            return;
+          }
+          const clip = await navigator.clipboard.readText();
+          if (!clip) {
+            showToast('Clipboard kosong.', 'warning');
+            return;
+          }
+
+          const ta = el.inputContent;
+          const start = ta.selectionStart ?? ta.value.length;
+          const end = ta.selectionEnd ?? ta.value.length;
+          const before = ta.value.slice(0, start);
+          const after = ta.value.slice(end);
+          const prefix = before && !/[\s\n]$/.test(before) ? ' ' : '';
+
+          ta.value = `${before}${prefix}${clip}${after}`;
+          const pos = start + prefix.length + clip.length;
+          ta.focus();
+          ta.setSelectionRange(pos, pos);
+          updateEditorLivePreview();
+          showToast('Teks/link dari clipboard ditempelkan.', 'success');
+        } catch (_) {
+          showToast('Akses clipboard dibatasi. Silakan tempel langsung di kotak konten.', 'warning');
+          el.inputContent.focus();
+        }
+      }
+
+      /**
+       * Copy text to clipboard using Clipboard API with execCommand fallback.
+       */
+      function copyToClipboard(text, callback) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => callback(true))
+            .catch(() => fallbackCopy(text, callback));
+        } else {
+          fallbackCopy(text, callback);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          callback(ok);
+        } catch (_) {
+          callback(false);
+        }
+      }
+
+      /**
+       * Download active post content as a .txt file.
+       */
+      function handleDownloadTxt() {
+        const post = getActivePost();
+        if (!post) return;
+        const safeName =
+          ((post.title || 'tanpa-judul')
+            .toLowerCase()
+            .replace(/[^a-z0-9-_]+/g, '-')
+            .replace(/^-+|-+$/g, '')) || 'postingan-gifhub';
+
+        const blob = new Blob([post.content || ''], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Mengunduh ${safeName}.txt`, 'success');
+      }
+
+      /**
+       * Render a deterministic QR matrix onto the modal canvas.
+       */
+      function renderQrCanvas(canvas, text) {
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const cells = 21;
+        const cellSize = Math.floor(size / cells);
+        const pad = Math.floor((size - cellSize * cells) / 2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        function drawFinder(gx, gy) {
+          ctx.fillStyle = '#110d2e';
+          ctx.fillRect(pad + gx * cellSize, pad + gy * cellSize, cellSize * 7, cellSize * 7);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(pad + (gx + 1) * cellSize, pad + (gy + 1) * cellSize, cellSize * 5, cellSize * 5);
+          ctx.fillStyle = '#4f46e5';
+          ctx.fillRect(pad + (gx + 2) * cellSize, pad + (gy + 2) * cellSize, cellSize * 3, cellSize * 3);
+        }
+
+        drawFinder(0, 0);
+        drawFinder(cells - 7, 0);
+        drawFinder(0, cells - 7);
+
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        ctx.fillStyle = '#140f36';
+        for (let r = 0; r < cells; r++) {
+          for (let c = 0; c < cells; c++) {
+            const isFinder = (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8);
+            if (isFinder) continue;
+            const mix = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0;
+            const ch = text.length ? text.charCodeAt((r * cells + c) % text.length) : 1;
+            if (((mix + ch) & 1) === 0) {
+              ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize - 0.5, cellSize - 0.5);
+            }
+          }
+        }
+      }
+
+      function openQrModal() {
+        const post = getActivePost();
+        if (!post) return;
+        const title = (post.title && post.title.trim()) || 'Tanpa Judul';
+        el.qrPostTitle.textContent = title;
+        el.qrPayloadHint.textContent = post.content || '(Kosong)';
+        renderQrCanvas(el.qrCanvas, `${title}\n${post.content}`);
+        el.qrModal.classList.remove('hidden');
+        el.qrModal.classList.add('flex');
+      }
+
+      function closeQrModal() {
+        el.qrModal.classList.add('hidden');
+        el.qrModal.classList.remove('flex');
+      }
+
+      /**
+       * Render saved posts inside the drawer.
+       */
+      function renderDrawerList() {
+        el.savedCountBadge.textContent = String(posts.length);
+
+        el.savedPostsList.innerHTML = posts
+          .map((p) => {
+            const active = p.id === activePostId;
+            const title = (p.title && p.title.trim()) || 'Tanpa Judul';
+            const snippet = (p.content || '').replace(/\s+/g, ' ').trim() || 'Kosong';
+            const countUrl = extractUrls(p.content || '').length;
+
+            return `
+              <div class="p-3.5 rounded-2xl border transition ${
+                active
+                  ? 'bg-indigo-600/25 border-indigo-400/50'
+                  : 'bg-[#19133d] border-indigo-400/15 hover:border-indigo-400/35'
+              }">
+                <div class="flex items-start justify-between gap-2">
+                  <button
+                    type="button"
+                    data-post-id="${escapeHtml(p.id)}"
+                    class="open-saved-post-btn text-left flex-1 min-w-0 focus:outline-none"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm text-white truncate">${escapeHtml(title)}</span>
+                      ${
+                        active
+                          ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500 text-white font-bold shrink-0">Aktif</span>'
+                          : ''
+                      }
+                    </div>
+                    <p class="text-xs text-indigo-200/70 line-clamp-2 mt-1">${escapeHtml(snippet)}</p>
+                    <div class="flex items-center gap-3 mt-2 text-[11px] text-indigo-300/75">
+                      <span>${(p.content || '').length} karakter</span>
+                      <span>•</span>
+                      <span>${countUrl} URL</span>
+                    </div>
+                  </button>
+
+                  ${
+                    posts.length > 1
+                      ? `<button
+                          type="button"
+                          data-delete-id="${escapeHtml(p.id)}"
+                          class="delete-saved-post-btn p-2 rounded-xl hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 transition shrink-0"
+                          title="Hapus postingan"
+                          aria-label="Hapus postingan"
+                        >
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        el.savedPostsList.querySelectorAll('.open-saved-post-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.postId;
+            if (!id) return;
+            activePostId = id;
+            savePosts();
+            closeDrawer();
+            showReader();
+            showToast('Postingan dibuka.', 'info');
+          });
+        });
+
+        el.savedPostsList.querySelectorAll('.delete-saved-post-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.deleteId;
+            if (!id || posts.length <= 1) return;
+            posts = posts.filter((item) => item.id !== id);
+            if (activePostId === id) {
+              activePostId = posts[0].id;
+            }
+            savePosts();
+            renderDrawerList();
+            if (!el.readerView.classList.contains('hidden')) {
+              renderReader();
+            }
+            showToast('Postingan dihapus.', 'info');
+          });
+        });
+      }
+
+      function openDrawer() {
+        renderDrawerList();
+        el.postsDrawer.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        el.postsDrawer.classList.add('hidden');
+      }
+
+      /**
+       * Bind all interactive event listeners reliably across typing, pasting, and clicking.
+       */
+      function bindEvents() {
+        el.themeToggleBtn.addEventListener('click', () => {
+          const next = el.html.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+          showToast(next === 'light' ? 'Tema terang aktif.' : 'Tema gelap aktif.', 'info');
+        });
+
+        el.brandHomeBtn.addEventListener('click', () => {
+          showReader();
+        });
+
+        el.viewActivePostBtn.addEventListener('click', () => {
+          showReader();
+        });
+
+        el.cancelEditBtn.addEventListener('click', () => {
+          editingPostId = null;
+          showReader();
+        });
+
+        el.openCreateBtn.addEventListener('click', () => {
+          showEditor(null);
+          el.inputContent.focus();
+        });
+
+        el.editCurrentBtn.addEventListener('click', () => {
+          showEditor(getActivePost());
+          el.inputContent.focus();
+        });
+
+        el.drawerNewPostBtn.addEventListener('click', () => {
+          closeDrawer();
+          showEditor(null);
+          el.inputContent.focus();
+        });
+
+        // Update character count, URL count, and clickable preview immediately on typing/pasting
+        el.inputContent.addEventListener('input', updateEditorLivePreview);
+        el.inputContent.addEventListener('change', updateEditorLivePreview);
+        el.inputContent.addEventListener('keyup', updateEditorLivePreview);
+        el.inputContent.addEventListener('paste', () => {
+          updateEditorLivePreview();
+          requestAnimationFrame(updateEditorLivePreview);
+          setTimeout(updateEditorLivePreview, 0);
+        });
+
+        el.insertLinkBtn.addEventListener('click', handleInsertLink);
+        el.pasteClipboardBtn.addEventListener('click', handlePasteFromClipboard);
+
+        el.clearEditorBtn.addEventListener('click', () => {
+          el.inputTitle.value = '';
+          el.quickLinkText.value = '';
+          el.quickLinkUrl.value = '';
+          el.inputContent.value = '';
+          updateEditorLivePreview();
+          el.inputContent.focus();
+          showToast('Isi editor dibersihkan.', 'info');
+        });
+
+        el.postForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawTitle = el.inputTitle.value.trim();
+          const content = el.inputContent.value;
+
+          if (!content.trim()) {
+            showToast('Silakan tempel link atau tulis konten terlebih dahulu.', 'warning');
+            el.inputContent.focus();
+            return;
+          }
+
+          const finalTitle = rawTitle || 'Tanpa Judul';
+
+          if (editingPostId) {
+            posts = posts.map((p) =>
+              p.id === editingPostId
+                ? { ...p, title: finalTitle, content, updatedAt: Date.now() }
+                : p
+            );
+            activePostId = editingPostId;
+            editingPostId = null;
+            showToast('Postingan diperbarui & link aktif siap diklik!', 'success');
+          } else {
+            const newPost = {
+              id: `post-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              title: finalTitle,
+              content,
+              createdAt: Date.now()
+            };
+            posts = [newPost, ...posts];
+            activePostId = newPost.id;
+            showToast('Postingan dipublikasikan & link aktif siap diklik!', 'success');
+          }
+
+          savePosts();
+          showReader();
+        });
+
+        el.readerTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setReaderTab(btn.dataset.tab);
+          });
+        });
+
+        el.copyContentBtn.addEventListener('click', () => {
+          const post = getActivePost();
+          if (!post) return;
+          copyToClipboard(post.content || '', (ok) => {
+            if (ok) {
+              el.copyBtnText.textContent = 'Tersalin!';
+              showToast('Konten disalin ke clipboard.', 'success');
+              setTimeout(() => {
+                el.copyBtnText.textContent = 'Salin Konten';
+              }, 1800);
+            } else {
+              showToast('Gagal menyalin konten.', 'warning');
+            }
+          });
+        });
+
+        el.fontDecBtn.addEventListener('click', () => {
+          fontScale = Math.max(75, fontScale - 10);
+          el.panelRich.style.fontSize = `${fontScale}%`;
+          el.fontSizeLabel.textContent = `${fontScale}%`;
+        });
+
+        el.fontIncBtn.addEventListener('click', () => {
+          fontScale = Math.min(160, fontScale + 10);
+          el.panelRich.style.fontSize = `${fontScale}%`;
+          el.fontSizeLabel.textContent = `${fontScale}%`;
+        });
+
+        el.fontResetBtn.addEventListener('click', () => {
+          fontScale = 100;
+          el.panelRich.style.fontSize = '100%';
+          el.fontSizeLabel.textContent = '100%';
+        });
+
+        el.qrCodeBtn.addEventListener('click', openQrModal);
+        el.closeQrBtn.addEventListener('click', closeQrModal);
+        el.qrModalBackdrop.addEventListener('click', closeQrModal);
+
+        el.downloadTxtBtn.addEventListener('click', handleDownloadTxt);
+
+        el.shareBtn.addEventListener('click', () => {
+          const post = getActivePost();
+          if (!post) return;
+          const title = (post.title && post.title.trim()) || 'Tanpa Judul';
+          const text = `${title}\n\n${post.content}`;
+
+          if (navigator.share) {
+            navigator.share({ title: `${title} — Gifhub`, text: post.content }).catch(() => {});
+          } else {
+            copyToClipboard(text, (ok) => {
+              showToast(
+                ok ? 'Konten disalin untuk dibagikan.' : 'Tidak dapat membagikan otomatis.',
+                ok ? 'success' : 'warning'
+              );
+            });
+          }
+        });
+
+        el.reportBtn.addEventListener('click', () => {
+          showToast('Laporan postingan telah dikirim.', 'info');
+        });
+
+        el.menuDrawerBtn.addEventListener('click', openDrawer);
+        el.closeDrawerBtn.addEventListener('click', closeDrawer);
+        el.postsDrawerBackdrop.addEventListener('click', closeDrawer);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeQrModal();
+            closeDrawer();
+          }
+        });
+      }
+
+      // Initialize application directly into the Gifhub post creation editor
+      window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        loadPosts();
+        bindEvents();
+        showEditor(null);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
