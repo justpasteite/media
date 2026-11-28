@@ -1,28 +1,144 @@
-<div style="background: linear-gradient(135deg, #1e1e50 0%, #2a2a7a 100%); border-radius: 20px; padding: 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #fff; max-width: 500px; margin: 0 auto; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
-  <h1 style="font-size: 28px; font-weight: 700; margin: 0 0 8px 0;">Tanpa Judul</h1>
-  <p style="color: #b4b4e0; font-size: 15px; margin: 0 0 24px 0;">Tautan aktif dan dapat diakses langsung</p>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanpa Judul</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e1e50 0%, #2a2a7a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-  <div style="display: flex; gap: 0; margin-bottom: 20px;">
-    <span style="background: #4d4dff; padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 600;">Teks & Link</span>
-    <span style="background: rgba(0,0,0,0.2); padding: 8px 18px; border-radius: 20px; font-size: 14px; color: #aaaacc;">Daftar URL (3)</span>
-    <span style="background: rgba(0,0,0,0.2); padding: 8px 18px; border-radius: 20px; font-size: 14px; color: #aaaacc;">Raw</span>
-  </div>
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
 
-  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-    <span style="background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 8px; font-size: 14px;">📋 Salin Konten</span>
-    <span style="background: #4d4dff; padding: 8px 16px; border-radius: 8px; font-size: 14px;">🔗 Salin Link Otomatis</span>
-  </div>
+        .card {
+            background: rgba(30, 30, 80, 0.95);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+        }
 
-  <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 20px; line-height: 2.2;">
-    <div style="font-size: 17px; font-weight: 500;">Lewati Iklan ⬇️</div>
-    <a href="https://bicolink.com/mqvImKI0B" target="_blank" style="color: #66b2ff; font-size: 15px; text-decoration: none; display: inline-block; margin-bottom: 4px;">https://bicolink.com/mqvImKI0B</a>
-    
-    <div style="font-size: 16px;">Pass: 123</div>
-    
-    <div style="font-size: 16px; margin-top: 8px;">Preview: 👀</div>
-    <a href="https://dofiles.net/t/xndjoxs1" target="_blank" style="color: #66b2ff; font-size: 15px; text-decoration: none; display: inline-block; margin-bottom: 4px;">https://dofiles.net/t/xndjoxs1</a>
-    
-    <div style="font-size: 16px; margin-top: 8px;">Gabung grup telegram</div>
-    <a href="https://t.me/+A0gWvcv7xrkwYTNl" target="_blank" style="color: #66b2ff; font-size: 15px; text-decoration: none;">https://t.me/+A0gWvcv7xrkwYTNl</a>
-  </div>
-</div>
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .subtitle {
+            color: #b4b4e0;
+            font-size: 15px;
+            margin: 0 0 24px 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(0,0,0,0.2);
+            color: #aaaacc;
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tab.active {
+            background: #4d4dff;
+            color: #fff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .btn.primary {
+            background: #4d4dff;
+        }
+
+        .content-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            line-height: 2.2;
+        }
+
+        .content-box a {
+            color: #66b2ff;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .content-box div {
+            font-size: 16px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Tanpa Judul</h1>
+            <p class="subtitle">Tautan aktif dan dapat diakses langsung</p>
+
+            <div class="tabs">
+                <span class="tab active">Teks & Link</span>
+                <span class="tab">Daftar URL (3)</span>
+                <span class="tab">Raw</span>
+            </div>
+
+            <div class="actions">
+                <span class="btn">📋 Salin Konten</span>
+                <span class="btn primary">🔗 Salin Link Otomatis</span>
+            </div>
+
+            <div class="content-box">
+                <div>Lewati Iklan ⬇️</div>
+                <a href="https://bicolink.com/mqvImKI0B" target="_blank">https://bicolink.com/mqvImKI0B</a>
+                
+                <div>Pass: 123</div>
+                
+                <div>Preview: 👀</div>
+                <a href="https://dofiles.net/t/xndjoxs1" target="_blank">https://dofiles.net/t/xndjoxs1</a>
+                
+                <div>Gabung grup telegram</div>
+                <a href="https://t.me/+A0gWvcv7xrkwYTNl" target="_blank">https://t.me/+A0gWvcv7xrkwYTNl</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
