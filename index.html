@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
@@ -10,16 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
-    /**
-     * Configure Tailwind CSS class dark mode and Gifhub typography/color palette.
-     */
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             gifhub: {
@@ -27,23 +23,21 @@
               cardDark: '#1b1348',
               cardDarkDeep: '#120d33',
               surfaceDark: '#14152b',
-              accent: '#5b5cf6',
-              accentHover: '#4a4be8',
-            }
-          }
-        }
-      }
+              accent: '#585cf6',
+              accentHover: '#4a4eed',
+            },
+          },
+        },
+      },
     };
   </script>
   <style>
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
-    /* Subtle custom scrollbars for editor, live preview, and reader panels */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 8px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
@@ -54,1467 +48,941 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(139, 92, 246, 0.65);
+      background: rgba(139, 92, 246, 0.6);
     }
   </style>
 </head>
 <body class="min-h-screen bg-[#070814] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
-  <!-- Floating non-blocking toast notifications -->
+  <!-- Notifikasi Melayang -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
 
   <div class="min-h-screen flex flex-col">
-    <!-- ========================================================= -->
-    <!-- 1. GIFHUB TOP HEADER                                      -->
-    <!-- ========================================================= -->
-    <header id="main-header" class="sticky top-0 z-30 border-b border-indigo-500/15 bg-[#0b0c1e]/90 backdrop-blur-md transition-colors">
+    <!-- HEADER UTAMA -->
+    <header class="sticky top-0 z-30 border-b border-indigo-500/15 bg-[#0b0c1e]/90 backdrop-blur-md">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <!-- Brand Logo, "Gifhub" Title, and Subtitle -->
-        <button
-          id="brand-home-btn"
-          type="button"
-          class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
-          title="Buka postingan tersimpan aktif"
-        >
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform shrink-0">
+        <button id="brand-home-btn" type="button" class="flex items-center gap-3 text-left group focus:outline-none" title="Buka editor postingan baru">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 flex items-center justify-center shadow-lg shadow-indigo-950/60 group-hover:scale-105 transition-transform shrink-0">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center leading-tight">
-              <span id="brand-title-gif" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Gif</span>
-              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-indigo-400">hub</span>
+            <div class="flex items-center gap-1.5 leading-tight">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Gif</span><span class="text-lg sm:text-xl font-extrabold tracking-tight text-indigo-400">hub</span>
             </div>
-            <p id="brand-subtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">
-              Layanan Simpan &amp; Berbagi Teks Cepat
-            </p>
+            <p class="text-[11px] sm:text-xs text-indigo-200/70 truncate">Layanan Simpan &amp; Berbagi Teks Cepat</p>
           </div>
         </button>
 
-        <!-- Theme Toggle & Saved Posts Drawer Trigger -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="theme-toggle-btn"
-            type="button"
-            class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-amber-300 transition active:scale-95"
-            aria-label="Ganti tema terang atau gelap"
-            title="Ganti Tema Terang / Gelap"
-          >
-            <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-btn" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema" class="w-10 h-10 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/20 flex items-center justify-center text-amber-300 transition">
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg id="moon-icon" class="w-5 h-5 hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
 
-          <div class="relative">
-            <button
-              id="menu-drawer-btn"
-              type="button"
-              class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 transition active:scale-95"
-              aria-label="Buka daftar postingan tersimpan"
-              title="Daftar Postingan Tersimpan"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-            <span
-              id="saved-count-badge"
-              class="-top-1.5 -right-1.5 absolute min-w-[20px] h-5 px-1.5 rounded-full bg-indigo-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md shadow-indigo-500/40"
-            >
-              3
-            </span>
-          </div>
+          <button id="menu-drawer-btn" type="button" aria-label="Buka daftar postingan tersimpan" title="Postingan tersimpan" class="relative w-10 h-10 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/20 flex items-center justify-center text-indigo-100 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span id="saved-badge" class=" -top-1.5 -right-1.5 absolute min-w-[20px] h-5 px-1 rounded-full bg-indigo-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-7">
-      <!-- ========================================================= -->
-      <!-- 2. POST CREATION & EDIT EDITOR VIEW                       -->
-      <!-- ========================================================= -->
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-3.5 sm:px-4 py-5 sm:py-7">
+      <!-- ==================== MODE EDITOR POSTINGAN ==================== -->
       <section id="editor-view" class="space-y-4">
-        <div
-          id="editor-card"
-          class="rounded-3xl bg-gradient-to-b from-[#23175c] via-[#191142] to-[#120d2e] text-white shadow-2xl shadow-indigo-950/60 border border-indigo-400/20 p-5 sm:p-6 transition-colors"
-        >
-          <!-- Editor Header -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-indigo-400/15">
+        <div class="rounded-3xl bg-gradient-to-b from-[#1f1654] via-[#171140] to-[#120d33] border border-indigo-400/20 shadow-2xl shadow-indigo-950/50 p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-400/15 pb-4">
             <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 mb-1.5">
-                Editor Postingan Gifhub
-              </span>
-              <h1 id="editor-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Buat Postingan Baru di Gifhub
-              </h1>
-              <p class="text-xs sm:text-sm text-indigo-200/75 mt-0.5">
-                Tulis teks dan tempel link (http://, https://, www., atau [label](url)) — otomatis aktif &amp; bisa diklik.
-              </p>
+              <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Buat Postingan Baru di Gifhub</h1>
+              <p class="text-xs sm:text-sm text-indigo-200/75 mt-0.5">Tempel tulisan dan link secara bebas—link otomatis bisa diklik serta dibuatkan tautan berbagi.</p>
             </div>
-
-            <button
-              id="view-active-post-btn"
-              type="button"
-              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition shrink-0"
-            >
-              Lihat Postingan Aktif
+            <button id="cancel-edit-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-indigo-100 border border-white/10 transition">
+              Lihat Postingan
             </button>
           </div>
 
-          <form id="post-form" class="space-y-4" novalidate>
-            <!-- Post Title Input -->
-            <div>
-              <label for="input-title" class="block text-xs sm:text-sm font-semibold text-indigo-100 mb-1.5">
-                Judul Postingan <span class="text-indigo-300/65 font-normal">(opsional — otomatis "Tanpa Judul" jika kosong)</span>
-              </label>
-              <input
-                id="input-title"
-                type="text"
-                maxlength="120"
-                placeholder="Tanpa Judul"
-                class="w-full px-4 py-3 rounded-2xl bg-[#0e0a24] border border-indigo-400/25 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 outline-none text-sm sm:text-base text-white placeholder-indigo-200/35 transition"
-              />
-            </div>
+          <!-- Judul Postingan -->
+          <div class="space-y-1.5">
+            <label for="post-title-input" class="block text-xs font-semibold uppercase tracking-wider text-indigo-200/80">
+              Judul Postingan (Opsional)
+            </label>
+            <input id="post-title-input" type="text" placeholder="Tanpa Judul" class="w-full rounded-2xl bg-[#0e0a26]/90 border border-indigo-400/25 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 px-4 py-3 text-base sm:text-lg font-semibold text-white placeholder-indigo-300/35 outline-none transition" />
+          </div>
 
-            <!-- Quick Link Helper & Clipboard Paste Toolbar -->
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-[#100b2a] border border-indigo-400/25 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                  Sisipkan Link Cepat &amp; Tempel
-                </span>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button
-                    id="paste-clipboard-btn"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/35 text-xs font-semibold text-indigo-100 transition active:scale-95"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                    <span>Tempel Link/Teks</span>
-                  </button>
-
-                  <button
-                    id="clear-editor-btn"
-                    type="button"
-                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/25 text-xs font-semibold text-rose-200 transition active:scale-95"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    <span>Bersihkan</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Label + URL Quick Link Inserter -->
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input
-                  id="quick-link-text"
-                  type="text"
-                  placeholder="Label tautan (opsional, misal: Buka Situs)"
-                  class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 outline-none text-xs sm:text-sm text-white placeholder-indigo-200/35"
-                />
-                <input
-                  id="quick-link-url"
-                  type="text"
-                  placeholder="Tempel link di sini (https://... atau www....)"
-                  class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 outline-none text-xs sm:text-sm text-white placeholder-indigo-200/35"
-                />
-                <button
-                  id="insert-link-btn"
-                  type="button"
-                  class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95"
-                >
-                  + Sisipkan Link
+          <!-- Sisipkan Link Cepat & Tempel -->
+          <div class="rounded-2xl bg-[#110c2e]/90 border border-indigo-400/20 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Sisipkan Link Cepat &amp; Tempel</span>
+              <div class="flex items-center gap-2">
+                <button id="paste-clipboard-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/25 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  Tempel Link/Teks
+                </button>
+                <button id="clear-editor-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/25 transition">
+                  Bersihkan
                 </button>
               </div>
             </div>
 
-            <!-- Main Link & Text Paste Box -->
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <label for="input-content" class="block text-xs sm:text-sm font-bold text-white">
-                  Tempel Link &amp; Tulis Konten
-                </label>
-                <span id="editor-char-counter" class="text-xs font-semibold text-indigo-200">
-                  0 karakter
-                </span>
-              </div>
-              <textarea
-                id="input-content"
-                rows="7"
-                placeholder="Tempel link (https://..., http://..., www.contoh.com) atau format [teks link](https://...) dan tulis catatan di sini...&#10;&#10;Contoh:&#10;Buka [Dokumentasi MDN](https://developer.mozilla.org)&#10;Atau tempel langsung: https://github.com&#10;Atau alamat web: www.example.com"
-                class="w-full px-4 py-3.5 rounded-2xl bg-[#0e0a24] border-2 border-indigo-400/30 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/35 outline-none text-sm sm:text-base text-white placeholder-indigo-200/35 leading-relaxed resize-y transition"
-              ></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="quick-link-label" type="text" placeholder="Label tautan (opsional, misal: Buka Link)" class="w-full rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 px-3.5 py-2.5 text-sm text-white placeholder-indigo-300/35 outline-none transition" />
+              <input id="quick-link-url" type="url" placeholder="Tempel link di sini (https://...)" class="w-full rounded-xl bg-[#09061a] border border-indigo-400/20 focus:border-indigo-400 px-3.5 py-2.5 text-sm text-white placeholder-indigo-300/35 outline-none transition" />
             </div>
 
-            <!-- Live Clickable Link Preview + Detected URLs -->
-            <div class="rounded-2xl bg-[#0d0922] border border-indigo-400/25 overflow-hidden">
-              <div class="px-4 py-2.5 bg-[#150f36] border-b border-indigo-400/15 flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-indigo-200 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-                  Pratinjau Langsung (Link Bisa Diklik)
-                </span>
-                <span id="detected-url-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[11px] font-bold shrink-0">
-                  0 URL terdeteksi
-                </span>
-              </div>
+            <button id="insert-link-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white text-sm font-semibold shadow-md shadow-indigo-950/60 transition">
+              + Sisipkan Link ke Konten
+            </button>
+          </div>
 
-              <div
-                id="live-preview-box"
-                class="p-4 text-sm text-indigo-50/95 whitespace-pre-wrap break-words leading-relaxed min-h-[84px] max-h-56 overflow-y-auto"
-              >
-                <span class="text-indigo-200/45 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>
-              </div>
-
-              <div id="detected-urls-strip" class="px-4 py-2.5 border-t border-indigo-400/15 bg-[#090619]/80 hidden">
-                <div class="text-[11px] font-semibold text-indigo-300/80 mb-1.5">URL Terdeteksi (Klik untuk buka):</div>
-                <div id="detected-urls-chips" class="flex flex-wrap gap-1.5"></div>
-              </div>
+          <!-- Area Tulis & Tempel Konten -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="post-content-input" class="text-xs font-semibold uppercase tracking-wider text-indigo-200/80">
+                Tempel Link &amp; Tulis Konten
+              </label>
+              <span id="editor-char-count" class="text-xs font-medium text-indigo-200/80">0 karakter</span>
             </div>
+            <textarea id="post-content-input" rows="7" placeholder="Ketik tulisan atau tempel link di sini (contoh: https://contoh.com atau [Buka Link](https://contoh.com))..." class="w-full rounded-2xl bg-[#0b0820]/95 border border-indigo-400/25 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 p-4 text-sm sm:text-base leading-relaxed text-white placeholder-indigo-300/35 outline-none resize-y transition"></textarea>
+          </div>
 
-            <!-- Form Submit & Cancel Actions -->
-            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
-              <button
-                id="cancel-edit-btn"
-                type="button"
-                class="hidden px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-indigo-100 transition"
-              >
-                Batal Edit
-              </button>
-              <button
-                id="submit-post-btn"
-                type="submit"
-                class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/35 transition active:scale-[0.99]"
-              >
-                Simpan &amp; Publikasikan Postingan
-              </button>
+          <!-- Pratinjau Langsung (Link Bisa Diklik) -->
+          <div class="rounded-2xl bg-[#0d0924]/95 border border-indigo-400/20 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span class="text-xs sm:text-sm font-bold text-white">Pratinjau Langsung (Link Bisa Diklik)</span>
+              </div>
+              <span id="editor-url-count" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/25">
+                0 URL terdeteksi
+              </span>
             </div>
-          </form>
+            <div id="editor-live-preview" class="min-h-[84px] rounded-xl bg-[#070514] border border-indigo-500/15 p-3.5 text-sm leading-relaxed text-indigo-100/90 break-words"></div>
+          </div>
+
+          <!-- Tombol Simpan Postingan -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+            <button id="save-post-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-950/70 transition">
+              Simpan &amp; Buat Link Otomatis
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 3. PUBLISHED POST READER VIEW                             -->
-      <!-- ========================================================= -->
+      <!-- ==================== MODE PEMBACA POSTINGAN ==================== -->
       <section id="reader-view" class="hidden space-y-4">
-        <div
-          id="reader-card"
-          class="rounded-3xl bg-gradient-to-b from-[#23175c] via-[#191142] to-[#120d2e] text-white shadow-2xl shadow-indigo-950/60 border border-indigo-400/20 overflow-hidden transition-colors"
-        >
-          <div class="p-5 sm:p-6 pb-4">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-              <h2 id="post-title-display" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white break-words">
-                Tanpa Judul
-              </h2>
-              <span id="char-count-display" class="text-xs sm:text-sm font-medium text-indigo-200/75 flex items-center gap-1.5 shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-300/80 inline-block"></span>
-                0 karakter
-              </span>
+        <article class="rounded-3xl bg-gradient-to-b from-[#1f1654] via-[#171140] to-[#120d33] border border-indigo-400/20 shadow-2xl shadow-indigo-950/50 p-5 sm:p-7 space-y-5">
+          <!-- Header Judul & Jumlah Karakter -->
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <h2 id="reader-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight break-words">Tanpa Judul</h2>
+              <p class="text-xs sm:text-sm text-indigo-200/75">Tautan aktif dan dapat diakses langsung.</p>
             </div>
-
-            <p class="text-xs sm:text-sm text-indigo-200/75 mb-5">
-              Tautan aktif dan dapat diakses langsung.
-            </p>
-
-            <!-- Tabs: Teks & Link | Daftar URL (n) | Raw -->
-            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-[#100b29]/90 border border-indigo-400/15 mb-4">
-              <button
-                id="tab-rich"
-                type="button"
-                data-tab="rich"
-                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#22194d] text-white shadow-sm transition"
-              >
-                Teks &amp; Link
-              </button>
-              <button
-                id="tab-urls"
-                type="button"
-                data-tab="urls"
-                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition"
-              >
-                Daftar URL (<span id="url-count-label">0</span>)
-              </button>
-              <button
-                id="tab-raw"
-                type="button"
-                data-tab="raw"
-                class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition"
-              >
-                Raw
-              </button>
-            </div>
-
-            <!-- Copy Content Button -->
-            <div>
-              <button
-                id="copy-content-btn"
-                type="button"
-                class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#120d2e]/90 hover:bg-[#1a1340] border border-indigo-300/20 text-sm font-semibold text-white transition active:scale-[0.98]"
-              >
-                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span id="copy-btn-text">Salin Konten</span>
-              </button>
+            <div class="flex items-center gap-2 pt-1 text-xs sm:text-sm font-medium text-indigo-200/85 shrink-0">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              <span id="reader-char-count">0 karakter</span>
             </div>
           </div>
 
-          <!-- Reader Content Panels -->
-          <div class="border-y border-indigo-400/15 bg-[#0e0a24]/85 px-5 sm:px-6 py-5 min-h-[200px] max-h-[420px] overflow-y-auto">
-            <div
-              id="panel-rich"
-              class="reader-panel whitespace-pre-wrap break-words leading-relaxed text-indigo-50/95 transition-all"
-              style="font-size: 100%;"
-            ></div>
-
-            <div id="panel-urls" class="reader-panel hidden space-y-2.5"></div>
-
-            <pre
-              id="panel-raw"
-              class="reader-panel hidden font-mono text-xs sm:text-sm whitespace-pre-wrap break-words text-indigo-100/90 leading-relaxed"
-            ></pre>
+          <!-- Tab Mode Tampilan -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#0d0924]/90 border border-indigo-400/15">
+            <button id="tab-rich" type="button" data-tab="rich" class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow transition">
+              Teks &amp; Link
+            </button>
+            <button id="tab-urls" type="button" data-tab="urls" class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/80 hover:text-white hover:bg-white/5 transition">
+              Daftar URL (<span id="reader-url-badge">0</span>)
+            </button>
+            <button id="tab-raw" type="button" data-tab="raw" class="reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/80 hover:text-white hover:bg-white/5 transition">
+              Raw
+            </button>
           </div>
 
-          <!-- Reader Footer Controls -->
-          <div class="p-5 sm:p-6 pt-4 space-y-4 bg-[#16103b]/80">
-            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <div class="inline-flex items-center rounded-xl bg-[#0e0a24] border border-indigo-400/20 overflow-hidden text-xs sm:text-sm font-semibold">
-                <button
-                  id="font-dec-btn"
-                  type="button"
-                  class="px-3 py-2 hover:bg-indigo-500/25 text-indigo-100 transition active:scale-95"
-                  title="Perkecil ukuran huruf"
-                >
-                  A-
-                </button>
-                <button
-                  id="font-reset-btn"
-                  type="button"
-                  class="px-3 py-2 border-x border-indigo-400/20 hover:bg-indigo-500/25 text-indigo-200 transition"
-                  title="Reset ukuran huruf ke 100%"
-                >
-                  <span id="font-size-label">100%</span>
-                </button>
-                <button
-                  id="font-inc-btn"
-                  type="button"
-                  class="px-3 py-2 hover:bg-indigo-500/25 text-indigo-100 transition active:scale-95"
-                  title="Perbesar ukuran huruf"
-                >
-                  A+
-                </button>
-              </div>
+          <!-- Tombol Salin Konten & Salin Link Otomatis -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="copy-content-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-white transition">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Salin Konten
+            </button>
 
-              <button
-                id="qr-code-btn"
-                type="button"
-                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition active:scale-95"
-              >
-                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2v3h-2v-3zm4-3h2v2h-2v-2zm0 4h2v2h-2v-2zm-4-4h2v1h-2v-1z" />
-                </svg>
+            <button id="copy-auto-link-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/25 text-xs sm:text-sm font-semibold text-indigo-100 transition">
+              <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              Salin Link Otomatis
+            </button>
+          </div>
+
+          <!-- Area Konten Postingan -->
+          <div class="rounded-2xl bg-[#0c0821]/95 border border-indigo-400/20 p-4 sm:p-5 min-h-[160px]">
+            <div id="reader-panel-rich" class="text-sm sm:text-base leading-relaxed text-indigo-50 break-words"></div>
+            <div id="reader-panel-urls" class="hidden space-y-2.5"></div>
+            <pre id="reader-panel-raw" class="hidden whitespace-pre-wrap break-words font-mono text-xs sm:text-sm leading-relaxed text-indigo-100"></pre>
+          </div>
+
+          <!-- Kontrol Ukuran Font & Aksi -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-indigo-400/15">
+            <div class="inline-flex items-center rounded-xl bg-[#0c0821] border border-indigo-400/20 overflow-hidden text-xs sm:text-sm font-semibold">
+              <button id="font-dec-btn" type="button" class="px-3 py-2 hover:bg-indigo-500/20 text-indigo-100 transition" title="Perkecil ukuran teks">A-</button>
+              <span id="font-scale-label" class="px-3 py-2 border-x border-indigo-400/20 text-indigo-200">100%</span>
+              <button id="font-inc-btn" type="button" class="px-3 py-2 hover:bg-indigo-500/20 text-indigo-100 transition" title="Perbesar ukuran teks">A+</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm font-semibold text-indigo-100">
+              <button id="qr-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-indigo-300 transition">
                 <span>Kode QR</span>
               </button>
-
-              <button
-                id="download-txt-btn"
-                type="button"
-                class="inline-flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/10 text-xs sm:text-sm font-semibold text-indigo-100 transition active:scale-95"
-              >
-                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
+              <button id="download-txt-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-indigo-300 transition">
                 <span>Unduh .txt</span>
               </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium text-indigo-200/85">
-              <button
-                id="share-btn"
-                type="button"
-                class="inline-flex items-center gap-2 hover:text-white transition py-1"
-              >
-                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
+              <button id="share-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-indigo-300 transition">
                 <span>Bagikan</span>
               </button>
-
-              <button
-                id="report-btn"
-                type="button"
-                class="inline-flex items-center gap-2 hover:text-amber-300 transition py-1"
-              >
-                <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                <span>Laporkan</span>
-              </button>
-            </div>
-
-            <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
-              <button
-                id="open-create-btn"
-                type="button"
-                class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-indigo-300 hover:text-indigo-200 transition group py-1"
-              >
-                <span class="text-lg leading-none group-hover:scale-125 transition-transform">+</span>
-                <span>Buat Postingan Baru</span>
-              </button>
-
-              <button
-                id="edit-current-btn"
-                type="button"
-                class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-indigo-100 transition"
-              >
-                Edit Postingan
+              <button id="edit-current-btn" type="button" class="inline-flex items-center gap-1.5 text-indigo-300 hover:text-white transition">
+                <span>Edit</span>
               </button>
             </div>
           </div>
-        </div>
+
+          <!-- Generator File / Folder GitHub (<slug>/index.html) -->
+          <details class="rounded-2xl bg-[#0e0a26]/85 border border-indigo-400/20 p-4">
+            <summary class="cursor-pointer text-xs sm:text-sm font-bold text-indigo-200 select-none">
+              Buat File / Folder GitHub (&lt;slug&gt;/index.html) untuk GitHub Pages
+            </summary>
+            <div class="mt-3 space-y-3">
+              <p class="text-xs text-indigo-200/75 leading-relaxed">
+                Masukkan nama folder/slug (misalnya <span class="font-mono text-indigo-300">Grtw</span>) untuk membuat berkas <span class="font-mono text-indigo-300">index.html</span> siap pasang di GitHub Pages agar URL tampil bersih tanpa <span class="font-mono">.html</span>.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="github-slug-input" type="text" placeholder="Contoh: Grtw atau info-link" class="flex-1 rounded-xl bg-[#070514] border border-indigo-400/25 px-3.5 py-2 text-sm text-white placeholder-indigo-300/35 outline-none" />
+                <button id="copy-slug-html-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition">
+                  Salin Kode HTML
+                </button>
+                <button id="download-slug-html-btn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/10 transition">
+                  Unduh index.html
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Tombol Buat Postingan Baru -->
+          <div class="pt-1">
+            <button id="new-post-btn" type="button" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-indigo-300 hover:text-indigo-200 transition">
+              <span>+ Buat Postingan Baru</span>
+            </button>
+          </div>
+        </article>
       </section>
     </main>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SAVED POSTS DRAWER                                        -->
-  <!-- ========================================================= -->
-  <div id="posts-drawer" class="fixed inset-0 z-40 hidden">
-    <div id="posts-drawer-backdrop" class="fixed inset-0 bg-black/70"></div>
-    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-[#120e2b] text-white border-l border-indigo-400/20 shadow-2xl flex flex-col z-10">
-      <div class="p-4 border-b border-indigo-400/15 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-bold">Postingan Tersimpan</h3>
-          <p class="text-xs text-indigo-200/70">Pilih postingan atau buat baru</p>
-        </div>
-        <button
-          id="close-drawer-btn"
-          type="button"
-          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-indigo-200"
-          aria-label="Tutup daftar postingan"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- DRAWER POSTINGAN TERSIMPAN -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-black/65 backdrop-blur-xs hidden"></div>
+  <aside id="saved-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-[#110c2e] border-l border-indigo-400/20 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-indigo-400/15 flex items-center justify-between">
+      <div>
+        <h3 class="text-base font-bold text-white">Postingan Tersimpan</h3>
+        <p class="text-xs text-indigo-200/70">Tersimpan di browser ini</p>
       </div>
+      <button id="close-drawer-btn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-white">
+        ✕
+      </button>
+    </div>
+    <div id="saved-posts-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    <div class="p-4 border-t border-indigo-400/15">
+      <button id="drawer-new-post-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
+        + Buat Postingan Baru
+      </button>
+    </div>
+  </aside>
 
-      <div id="saved-posts-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
-
-      <div class="p-4 border-t border-indigo-400/15 bg-[#0c0820]">
-        <button
-          id="drawer-new-post-btn"
-          type="button"
-          class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition"
-        >
-          + Buat Postingan Baru
-        </button>
+  <!-- MODAL KODE QR -->
+  <div id="qr-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-3xl bg-[#181142] border border-indigo-400/25 p-5 text-center space-y-4 shadow-2xl">
+      <h4 class="text-base font-bold text-white">Kode QR Postingan</h4>
+      <div class="bg-white p-3 rounded-2xl inline-block mx-auto">
+        <img id="qr-image" alt="Kode QR Tautan Postingan" class="w-44 h-44 object-contain" />
       </div>
-    </aside>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- QR CODE MODAL                                             -->
-  <!-- ========================================================= -->
-  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div id="qr-modal-backdrop" class="fixed inset-0 bg-black/75"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-3xl bg-[#191142] border border-indigo-400/25 p-6 text-center text-white shadow-2xl">
-      <h3 class="text-lg font-bold mb-1">Kode QR Postingan</h3>
-      <p id="qr-post-title" class="text-xs text-indigo-200/75 mb-4 truncate">Tanpa Judul</p>
-
-      <div class="mx-auto w-52 h-52 p-3 rounded-2xl bg-white flex items-center justify-center shadow-inner mb-4">
-        <canvas id="qr-canvas" width="180" height="180" class="w-full h-full"></canvas>
-      </div>
-
-      <p id="qr-payload-hint" class="text-[11px] font-mono text-indigo-200/70 break-all bg-[#0e0a24] p-2.5 rounded-xl border border-indigo-400/15 mb-4 max-h-20 overflow-y-auto"></p>
-
-      <button
-        id="close-qr-btn"
-        type="button"
-        class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold transition"
-      >
+      <p id="qr-url-preview" class="text-xs font-mono text-indigo-200/80 break-all"></p>
+      <button id="close-qr-btn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
         Tutup
       </button>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC                                         -->
-  <!-- ========================================================= -->
   <script>
     (function () {
-      'use strict';
+      const STORAGE_KEY = 'gifhub_posts_v1';
+      const THEME_KEY = 'gifhub_theme_v1';
+      const FONT_KEY = 'gifhub_font_scale_v1';
 
-      const STORAGE_POSTS = 'gifhub_saved_posts_v4';
-      const STORAGE_ACTIVE = 'gifhub_active_id_v4';
-      const STORAGE_THEME = 'gifhub_theme_mode_v4';
-
-      const INITIAL_POSTS = [
+      const DEFAULT_POSTS = [
         {
-          id: 'post-sample-1',
-          title: 'Kumpulan Link Berguna',
-          content: 'Baca [Dokumentasi MDN](https://developer.mozilla.org) atau buka www.example.com dan https://github.com',
-          createdAt: Date.now() - 20000
-        },
-        {
-          id: 'post-sample-2',
-          title: 'Catatan Cepat & Tautan',
-          content: 'Referensi web: https://web.dev\nSitus contoh: [Buka Example](https://example.com)',
-          createdAt: Date.now() - 10000
-        },
-        {
-          id: 'post-sample-3',
+          id: 'contoh-awal',
           title: 'Tanpa Judul',
-          content: 'Link siap klik: https://example.com',
-          createdAt: Date.now()
-        }
+          content: 'Tautan aktif dan dapat diakses langsung.\nhttps://justpasteit.my.id/',
+          updatedAt: Date.now(),
+        },
       ];
 
-      let posts = [];
-      let activePostId = null;
-      let editingPostId = null;
-      let currentTab = 'rich'; // 'rich' | 'urls' | 'raw'
-      let fontScale = 100;
+      let posts = loadPosts();
+      let activePostId = posts[0]?.id || null;
+      let currentMode = 'editor';
+      let currentTab = 'rich';
+      let fontScale = Number(localStorage.getItem(FONT_KEY)) || 100;
 
-      const el = {
-        html: document.documentElement,
-        header: document.getElementById('main-header'),
-        brandTitleGif: document.getElementById('brand-title-gif'),
-        brandSubtitle: document.getElementById('brand-subtitle'),
-        themeToggleBtn: document.getElementById('theme-toggle-btn'),
-        sunIcon: document.getElementById('sun-icon'),
-        moonIcon: document.getElementById('moon-icon'),
-        brandHomeBtn: document.getElementById('brand-home-btn'),
-        menuDrawerBtn: document.getElementById('menu-drawer-btn'),
-        savedCountBadge: document.getElementById('saved-count-badge'),
+      // Elemen DOM
+      const editorView = document.getElementById('editor-view');
+      const readerView = document.getElementById('reader-view');
+      const titleInput = document.getElementById('post-title-input');
+      const contentInput = document.getElementById('post-content-input');
+      const quickLabelInput = document.getElementById('quick-link-label');
+      const quickUrlInput = document.getElementById('quick-link-url');
+      const editorCharCount = document.getElementById('editor-char-count');
+      const editorUrlCount = document.getElementById('editor-url-count');
+      const editorLivePreview = document.getElementById('editor-live-preview');
 
-        // Editor
-        editorView: document.getElementById('editor-view'),
-        editorHeading: document.getElementById('editor-heading'),
-        viewActivePostBtn: document.getElementById('view-active-post-btn'),
-        cancelEditBtn: document.getElementById('cancel-edit-btn'),
-        postForm: document.getElementById('post-form'),
-        inputTitle: document.getElementById('input-title'),
-        quickLinkText: document.getElementById('quick-link-text'),
-        quickLinkUrl: document.getElementById('quick-link-url'),
-        insertLinkBtn: document.getElementById('insert-link-btn'),
-        pasteClipboardBtn: document.getElementById('paste-clipboard-btn'),
-        clearEditorBtn: document.getElementById('clear-editor-btn'),
-        inputContent: document.getElementById('input-content'),
-        editorCharCounter: document.getElementById('editor-char-counter'),
-        livePreviewBox: document.getElementById('live-preview-box'),
-        detectedUrlBadge: document.getElementById('detected-url-badge'),
-        detectedUrlsStrip: document.getElementById('detected-urls-strip'),
-        detectedUrlsChips: document.getElementById('detected-urls-chips'),
+      const readerTitle = document.getElementById('reader-title');
+      const readerCharCount = document.getElementById('reader-char-count');
+      const readerUrlBadge = document.getElementById('reader-url-badge');
+      const readerPanelRich = document.getElementById('reader-panel-rich');
+      const readerPanelUrls = document.getElementById('reader-panel-urls');
+      const readerPanelRaw = document.getElementById('reader-panel-raw');
+      const fontScaleLabel = document.getElementById('font-scale-label');
+      const savedBadge = document.getElementById('saved-badge');
 
-        // Reader
-        readerView: document.getElementById('reader-view'),
-        postTitleDisplay: document.getElementById('post-title-display'),
-        charCountDisplay: document.getElementById('char-count-display'),
-        urlCountLabel: document.getElementById('url-count-label'),
-        readerTabs: document.querySelectorAll('.reader-tab'),
-        panelRich: document.getElementById('panel-rich'),
-        panelUrls: document.getElementById('panel-urls'),
-        panelRaw: document.getElementById('panel-raw'),
-        copyContentBtn: document.getElementById('copy-content-btn'),
-        copyBtnText: document.getElementById('copy-btn-text'),
-        fontDecBtn: document.getElementById('font-dec-btn'),
-        fontResetBtn: document.getElementById('font-reset-btn'),
-        fontIncBtn: document.getElementById('font-inc-btn'),
-        fontSizeLabel: document.getElementById('font-size-label'),
-        qrCodeBtn: document.getElementById('qr-code-btn'),
-        downloadTxtBtn: document.getElementById('download-txt-btn'),
-        shareBtn: document.getElementById('share-btn'),
-        reportBtn: document.getElementById('report-btn'),
-        openCreateBtn: document.getElementById('open-create-btn'),
-        editCurrentBtn: document.getElementById('edit-current-btn'),
+      const drawer = document.getElementById('saved-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const savedPostsList = document.getElementById('saved-posts-list');
 
-        // Saved posts drawer
-        postsDrawer: document.getElementById('posts-drawer'),
-        postsDrawerBackdrop: document.getElementById('posts-drawer-backdrop'),
-        closeDrawerBtn: document.getElementById('close-drawer-btn'),
-        savedPostsList: document.getElementById('saved-posts-list'),
-        drawerNewPostBtn: document.getElementById('drawer-new-post-btn'),
+      const qrModal = document.getElementById('qr-modal');
+      const qrImage = document.getElementById('qr-image');
+      const qrUrlPreview = document.getElementById('qr-url-preview');
 
-        // QR modal
-        qrModal: document.getElementById('qr-modal'),
-        qrModalBackdrop: document.getElementById('qr-modal-backdrop'),
-        closeQrBtn: document.getElementById('close-qr-btn'),
-        qrCanvas: document.getElementById('qr-canvas'),
-        qrPostTitle: document.getElementById('qr-post-title'),
-        qrPayloadHint: document.getElementById('qr-payload-hint'),
-
-        toastContainer: document.getElementById('toast-container')
-      };
-
-      /**
-       * Show a floating toast notification without using alert().
-       */
-      function showToast(message, type = 'info') {
-        const toast = document.createElement('div');
-        const palette =
-          type === 'success'
-            ? 'bg-emerald-600/95 text-white border-emerald-400/40'
-            : type === 'warning'
-            ? 'bg-amber-600/95 text-white border-amber-400/40'
-            : 'bg-[#221854]/95 text-white border-indigo-400/35';
-
-        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${palette}`;
-        toast.textContent = message;
-        el.toastContainer.appendChild(toast);
-
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold shadow-lg border border-indigo-300/25';
+        el.textContent = message;
+        container.appendChild(el);
         setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transform = 'translateY(8px)';
-          setTimeout(() => toast.remove(), 250);
-        }, 2500);
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2200);
       }
 
-      /**
-       * Escape HTML characters safely.
-       */
+      function loadPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_) {}
+        return [...DEFAULT_POSTS];
+      }
+
+      function savePostsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        } catch (_) {}
+        updateBadge();
+        renderSavedDrawer();
+      }
+
+      function updateBadge() {
+        savedBadge.textContent = String(posts.length);
+      }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
+          .replace(/'/g, '&#39;');
       }
 
-      /**
-       * Normalize and validate a URL:
-       * - Accepts http:// and https:// URLs
-       * - Auto-prefixes www. links with https://
-       * - Rejects unsafe protocols such as javascript: or data:
-       */
       function normalizeUrl(rawUrl) {
-        const trimmed = (rawUrl || '').trim().replace(/[.,!?;:]+$/, '');
+        const trimmed = String(rawUrl || '').trim();
         if (!trimmed) return null;
-
-        let candidate = trimmed;
-        if (/^www\./i.test(trimmed)) {
-          candidate = `https://${trimmed}`;
-        } else if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed) && /^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+([/?#].*)?$/.test(trimmed)) {
-          candidate = `https://${trimmed}`;
-        }
-
+        const candidate = /^www\./i.test(trimmed) ? `https://${trimmed}` : trimmed;
         try {
           const parsed = new URL(candidate);
           if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
             return parsed.href;
           }
-          return null;
-        } catch (_) {
-          return null;
-        }
+        } catch (_) {}
+        return null;
       }
 
-      // Pattern matching [label](url), full http/https URLs, or www. links
-      const LINK_TOKEN_REGEX = /(\[[^\]]+\]\((?:https?:\/\/|www\.)[^\s)]+\)|(?:https?:\/\/|www\.)[^\s<>"')\]]+)/gi;
-
-      /**
-       * Extract unique normalized clickable URLs from text.
-       */
+      // Mengekstrak semua URL dari teks (mendukung [label](url), https://..., http://..., www....)
       function extractUrls(text) {
-        if (!text) return [];
-        const urls = [];
-        const regex = new RegExp(LINK_TOKEN_REGEX.source, 'gi');
-        let match;
+        const found = [];
+        const seen = new Set();
+        const source = String(text || '');
 
-        while ((match = regex.exec(text)) !== null) {
-          const token = match[0];
-          const anchorMatch = /^\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)$/i.exec(token);
-          if (anchorMatch) {
-            const safe = normalizeUrl(anchorMatch[2]);
-            if (safe) urls.push(safe);
-          } else {
-            const safe = normalizeUrl(token);
-            if (safe) urls.push(safe);
+        const markdownRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|www\.[^\s)]+)\)/gi;
+        let match;
+        while ((match = markdownRegex.exec(source)) !== null) {
+          const safeUrl = normalizeUrl(match[2]);
+          if (safeUrl && !seen.has(safeUrl)) {
+            seen.add(safeUrl);
+            found.push({ label: match[1].trim() || safeUrl, url: safeUrl });
           }
         }
 
-        return Array.from(new Set(urls));
+        const stripped = source.replace(markdownRegex, ' ');
+        const urlRegex = /(?:https?:\/\/|www\.)[^\s<>"')\]]+/gi;
+        while ((match = urlRegex.exec(stripped)) !== null) {
+          const cleanedToken = match[0].replace(/[.,!?;:]+$/, '');
+          const safeUrl = normalizeUrl(cleanedToken);
+          if (safeUrl && !seen.has(safeUrl)) {
+            seen.add(safeUrl);
+            found.push({ label: cleanedToken, url: safeUrl });
+          }
+        }
+
+        return found;
       }
 
-      /**
-       * Build a real clickable <a href="..." target="_blank" rel="noopener noreferrer"> element.
-       */
-      function buildClickableAnchorHtml(href, labelText) {
-        const safeHref = escapeHtml(href);
-        const safeLabel = escapeHtml(labelText);
-        return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 underline decoration-sky-400/75 hover:decoration-sky-200 underline-offset-2 font-medium break-all cursor-pointer transition">${safeLabel}<svg class="w-3.5 h-3.5 inline shrink-0 opacity-85" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`;
-      }
+      // Mengubah teks + link menjadi HTML aman dengan elemen <a> yang bisa diklik
+      function renderClickableHtml(text) {
+        const raw = String(text || '');
+        if (!raw.trim()) {
+          return '<span class="text-indigo-300/50 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>';
+        }
 
-      /**
-       * Convert plain text containing [label](url), http://, https://, and www. links
-       * into clickable HTML anchors while preserving line breaks and escaping non-link text.
-       */
-      function renderClickableLinksHtml(text) {
-        if (!text) return '';
-        const regex = new RegExp(LINK_TOKEN_REGEX.source, 'gi');
-        let html = '';
+        const combinedRegex = /(\[[^\]]+\]\((?:https?:\/\/|www\.)[^\s)]+\)|(?:https?:\/\/|www\.)[^\s<>"')\]]+)/gi;
         let lastIndex = 0;
+        let html = '';
         let match;
 
-        while ((match = regex.exec(text)) !== null) {
-          const token = match[0];
-          html += escapeHtml(text.slice(lastIndex, match.index));
+        while ((match = combinedRegex.exec(raw)) !== null) {
+          if (match.index > lastIndex) {
+            html += escapeHtml(raw.slice(lastIndex, match.index)).replace(/\n/g, '<br>');
+          }
 
-          const anchorMatch = /^\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)$/i.exec(token);
-          if (anchorMatch) {
-            const safeUrl = normalizeUrl(anchorMatch[2]);
+          const token = match[0];
+          const mdMatch = token.match(/^\[([^\]]+)\]\(((?:https?:\/\/|www\.)[^\s)]+)\)$/i);
+          if (mdMatch) {
+            const safeUrl = normalizeUrl(mdMatch[2]);
+            const label = mdMatch[1].trim() || mdMatch[2];
             if (safeUrl) {
-              html += buildClickableAnchorHtml(safeUrl, anchorMatch[1]);
+              html += `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-300 hover:text-white underline decoration-indigo-400/70 hover:decoration-white break-all transition">${escapeHtml(label)}</a>`;
             } else {
               html += escapeHtml(token);
             }
           } else {
-            const cleaned = token.replace(/[.,!?;:]+$/, '');
-            const trailing = token.slice(cleaned.length);
-            const safeUrl = normalizeUrl(cleaned);
+            const trailingMatch = token.match(/([.,!?;:]+)$/);
+            const trailing = trailingMatch ? trailingMatch[1] : '';
+            const cleanUrlPart = trailing ? token.slice(0, -trailing.length) : token;
+            const safeUrl = normalizeUrl(cleanUrlPart);
             if (safeUrl) {
-              html += buildClickableAnchorHtml(safeUrl, cleaned);
+              html += `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-300 hover:text-white underline decoration-indigo-400/70 hover:decoration-white break-all transition">${escapeHtml(cleanUrlPart)}</a>${escapeHtml(trailing)}`;
             } else {
-              html += escapeHtml(cleaned);
+              html += escapeHtml(token);
             }
-            html += escapeHtml(trailing);
           }
 
-          lastIndex = regex.lastIndex;
+          lastIndex = combinedRegex.lastIndex;
         }
 
-        html += escapeHtml(text.slice(lastIndex));
+        if (lastIndex < raw.length) {
+          html += escapeHtml(raw.slice(lastIndex)).replace(/\n/g, '<br>');
+        }
+
         return html;
       }
 
-      /**
-       * Load saved posts from localStorage with safe fallback.
-       */
-      function loadPosts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_POSTS);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            posts = Array.isArray(parsed) && parsed.length > 0
-              ? parsed
-              : INITIAL_POSTS.map((p) => ({ ...p }));
-          } else {
-            posts = INITIAL_POSTS.map((p) => ({ ...p }));
-          }
-
-          const savedActive = localStorage.getItem(STORAGE_ACTIVE);
-          activePostId = posts.some((p) => p.id === savedActive) ? savedActive : posts[0].id;
-        } catch (_) {
-          posts = INITIAL_POSTS.map((p) => ({ ...p }));
-          activePostId = posts[0].id;
-        }
+      function updateEditorPreview() {
+        const text = contentInput.value || '';
+        const urls = extractUrls(text);
+        editorCharCount.textContent = `${text.length} karakter`;
+        editorUrlCount.textContent = `${urls.length} URL terdeteksi`;
+        editorLivePreview.innerHTML = renderClickableHtml(text);
       }
 
-      /**
-       * Save posts and active post ID to localStorage.
-       */
-      function savePosts() {
-        try {
-          localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
-          localStorage.setItem(STORAGE_ACTIVE, activePostId || '');
-        } catch (_) {
-          showToast('Penyimpanan lokal browser penuh atau dibatasi.', 'warning');
+      // Encode/Decode payload postingan pada hash URL (#post=...) agar bisa dibuka di perangkat lain
+      function encodePostPayload(post) {
+        const json = JSON.stringify({
+          t: post.title || 'Tanpa Judul',
+          c: post.content || '',
+        });
+        const bytes = new TextEncoder().encode(json);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
         }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodePostPayload(encoded) {
+        if (!encoded) return null;
+        try {
+          let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4) base64 += '=';
+          const binary = atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const json = new TextDecoder().decode(bytes);
+          const data = JSON.parse(json);
+          if (typeof data.c === 'string') {
+            return {
+              id: 'shared-' + encoded.slice(0, 12),
+              title: (data.t || 'Tanpa Judul').trim() || 'Tanpa Judul',
+              content: data.c,
+              updatedAt: Date.now(),
+            };
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function getAutoShareUrl(post) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return `${base}#post=${encodePostPayload(post)}`;
       }
 
       function getActivePost() {
-        return posts.find((p) => p.id === activePostId) || posts[0];
+        return posts.find((p) => p.id === activePostId) || posts[0] || DEFAULT_POSTS[0];
       }
 
-      /**
-       * Toggle between dark and light theme.
-       */
-      function applyTheme(mode) {
-        const isDark = mode === 'dark';
-        if (isDark) {
-          el.html.classList.add('dark');
-          document.body.className =
-            'min-h-screen bg-[#070814] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors';
-          el.header.className =
-            'sticky top-0 z-30 border-b border-indigo-500/15 bg-[#0b0c1e]/90 backdrop-blur-md transition-colors';
-          el.brandTitleGif.className = 'text-lg sm:text-xl font-extrabold tracking-tight text-white';
-          el.brandSubtitle.className = 'text-[11px] sm:text-xs text-slate-400 truncate';
-          el.sunIcon.classList.remove('hidden');
-          el.moonIcon.classList.add('hidden');
+      function switchMode(mode) {
+        currentMode = mode;
+        if (mode === 'editor') {
+          editorView.classList.remove('hidden');
+          readerView.classList.add('hidden');
+          updateEditorPreview();
         } else {
-          el.html.classList.remove('dark');
-          document.body.className =
-            'min-h-screen bg-indigo-50/70 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white transition-colors';
-          el.header.className =
-            'sticky top-0 z-30 border-b border-indigo-200/80 bg-white/90 backdrop-blur-md transition-colors';
-          el.brandTitleGif.className = 'text-lg sm:text-xl font-extrabold tracking-tight text-slate-900';
-          el.brandSubtitle.className = 'text-[11px] sm:text-xs text-slate-500 truncate';
-          el.sunIcon.classList.add('hidden');
-          el.moonIcon.classList.remove('hidden');
-        }
-
-        try {
-          localStorage.setItem(STORAGE_THEME, mode);
-        } catch (_) {}
-      }
-
-      function initTheme() {
-        let saved = null;
-        try {
-          saved = localStorage.getItem(STORAGE_THEME);
-        } catch (_) {}
-        applyTheme(saved === 'light' ? 'light' : 'dark');
-      }
-
-      /**
-       * Immediately update character counter, detected URL count, clickable live preview,
-       * and clickable URL chips whenever input or paste occurs.
-       */
-      function updateEditorLivePreview() {
-        const content = el.inputContent.value || '';
-        const charCount = content.length;
-        const urls = extractUrls(content);
-
-        el.editorCharCounter.textContent = `${charCount} karakter`;
-        el.detectedUrlBadge.textContent = `${urls.length} URL terdeteksi`;
-
-        if (!content.trim()) {
-          el.livePreviewBox.innerHTML =
-            '<span class="text-indigo-200/45 italic">Ketik atau tempel link di atas untuk melihat tautan aktif yang bisa diklik langsung.</span>';
-        } else {
-          el.livePreviewBox.innerHTML = renderClickableLinksHtml(content);
-        }
-
-        if (urls.length === 0) {
-          el.detectedUrlsStrip.classList.add('hidden');
-          el.detectedUrlsChips.innerHTML = '';
-        } else {
-          el.detectedUrlsStrip.classList.remove('hidden');
-          el.detectedUrlsChips.innerHTML = urls
-            .map(
-              (u) =>
-                `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-sky-300 font-mono text-[11px] break-all cursor-pointer transition">${escapeHtml(u)}</a>`
-            )
-            .join('');
+          editorView.classList.add('hidden');
+          readerView.classList.remove('hidden');
+          renderReader();
         }
       }
 
-      /**
-       * Show the editor view (for creating a new post or editing an existing post).
-       */
-      function showEditor(postToEdit = null) {
-        el.readerView.classList.add('hidden');
-        el.editorView.classList.remove('hidden');
-
-        if (postToEdit) {
-          editingPostId = postToEdit.id;
-          el.editorHeading.textContent = 'Edit Postingan di Gifhub';
-          el.inputTitle.value = postToEdit.title === 'Tanpa Judul' ? '' : postToEdit.title;
-          el.inputContent.value = postToEdit.content || '';
-          el.cancelEditBtn.classList.remove('hidden');
-        } else {
-          editingPostId = null;
-          el.editorHeading.textContent = 'Buat Postingan Baru di Gifhub';
-          el.inputTitle.value = '';
-          el.inputContent.value = '';
-          el.cancelEditBtn.classList.add('hidden');
-        }
-
-        el.quickLinkText.value = '';
-        el.quickLinkUrl.value = '';
-        updateEditorLivePreview();
-        el.savedCountBadge.textContent = String(posts.length);
-      }
-
-      /**
-       * Switch tabs inside the published post reader ('rich' | 'urls' | 'raw').
-       */
-      function setReaderTab(tab) {
-        currentTab = tab;
-        el.readerTabs.forEach((btn) => {
-          const active = btn.dataset.tab === tab;
-          btn.className = active
-            ? 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#22194d] text-white shadow-sm transition'
-            : 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/70 hover:text-white transition';
+      function switchReaderTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.reader-tab').forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.className = isActive
+            ? 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow transition'
+            : 'reader-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-200/80 hover:text-white hover:bg-white/5 transition';
         });
 
-        el.panelRich.classList.toggle('hidden', tab !== 'rich');
-        el.panelUrls.classList.toggle('hidden', tab !== 'urls');
-        el.panelRaw.classList.toggle('hidden', tab !== 'raw');
+        readerPanelRich.classList.toggle('hidden', tabName !== 'rich');
+        readerPanelUrls.classList.toggle('hidden', tabName !== 'urls');
+        readerPanelRaw.classList.toggle('hidden', tabName !== 'raw');
       }
 
-      /**
-       * Render the published post view with clickable links.
-       */
+      function applyFontScale() {
+        fontScaleLabel.textContent = `${fontScale}%`;
+        const ratio = fontScale / 100;
+        readerPanelRich.style.fontSize = `${ratio}rem`;
+        readerPanelRaw.style.fontSize = `${0.875 * ratio}rem`;
+        try {
+          localStorage.setItem(FONT_KEY, String(fontScale));
+        } catch (_) {}
+      }
+
       function renderReader() {
         const post = getActivePost();
-        if (!post) return;
+        const urls = extractUrls(post.content);
 
-        const title = (post.title && post.title.trim()) || 'Tanpa Judul';
-        const content = post.content || '';
-        const urls = extractUrls(content);
+        readerTitle.textContent = post.title || 'Tanpa Judul';
+        readerCharCount.textContent = `${(post.content || '').length} karakter`;
+        readerUrlBadge.textContent = String(urls.length);
 
-        el.postTitleDisplay.textContent = title;
-        el.charCountDisplay.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-indigo-300/80 inline-block"></span>${content.length} karakter`;
-        el.urlCountLabel.textContent = String(urls.length);
-        el.savedCountBadge.textContent = String(posts.length);
-
-        el.panelRich.innerHTML = content
-          ? renderClickableLinksHtml(content)
-          : '<span class="text-indigo-200/50 italic">Postingan kosong.</span>';
-        el.panelRich.style.fontSize = `${fontScale}%`;
-        el.fontSizeLabel.textContent = `${fontScale}%`;
+        readerPanelRich.innerHTML = renderClickableHtml(post.content);
+        readerPanelRaw.textContent = post.content || '';
 
         if (urls.length === 0) {
-          el.panelUrls.innerHTML =
-            '<div class="text-center py-8 text-indigo-200/60 text-sm">Belum ada URL pada postingan ini.</div>';
+          readerPanelUrls.innerHTML = '<p class="text-xs sm:text-sm text-indigo-300/65">Tidak ada URL yang terdeteksi pada postingan ini.</p>';
         } else {
-          el.panelUrls.innerHTML = urls
+          readerPanelUrls.innerHTML = urls
             .map(
-              (url, idx) => `
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl bg-[#16103b] border border-indigo-400/20">
-                <div class="min-w-0 flex-1">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80 block mb-0.5">URL #${idx + 1}</span>
-                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-sky-300 hover:underline break-all font-medium">
-                    ${escapeHtml(url)}
-                  </a>
+              (item, idx) => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#150f3a] border border-indigo-400/20">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-indigo-300">#${idx + 1} ${escapeHtml(item.label)}</div>
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-indigo-100 hover:underline break-all">${escapeHtml(item.url)}</a>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    data-copy-url="${escapeHtml(url)}"
-                    class="copy-single-url-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-indigo-100 transition"
-                  >
-                    Salin
-                  </button>
-                  <a
-                    href="${escapeHtml(url)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
-                  >
-                    Buka
-                  </a>
-                </div>
-              </div>
-            `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+                  Buka
+                </a>
+              </div>`
             )
             .join('');
-
-          el.panelUrls.querySelectorAll('.copy-single-url-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const urlToCopy = btn.dataset.copyUrl || '';
-              copyToClipboard(urlToCopy, (ok) => {
-                showToast(ok ? 'Link disalin ke clipboard.' : 'Gagal menyalin link.', ok ? 'success' : 'warning');
-              });
-            });
-          });
         }
 
-        el.panelRaw.textContent = content;
-        setReaderTab(currentTab);
+        switchReaderTab(currentTab);
+        applyFontScale();
       }
 
-      /**
-       * Switch to the published post reader view.
-       */
-      function showReader() {
-        el.editorView.classList.add('hidden');
-        el.readerView.classList.remove('hidden');
-        renderReader();
-      }
-
-      /**
-       * Insert a formatted link ([label](url) if label is given, otherwise normalized URL)
-       * into the editor textarea and immediately refresh the live clickable preview.
-       */
-      function handleInsertLink() {
-        const rawUrl = el.quickLinkUrl.value.trim();
-        const label = el.quickLinkText.value.trim();
-
-        if (!rawUrl) {
-          showToast('Tempel atau ketik link terlebih dahulu.', 'warning');
-          el.quickLinkUrl.focus();
+      function renderSavedDrawer() {
+        if (!posts.length) {
+          savedPostsList.innerHTML = '<p class="text-xs text-indigo-200/70">Belum ada postingan tersimpan.</p>';
           return;
         }
 
-        const safeUrl = normalizeUrl(rawUrl);
-        if (!safeUrl) {
-          showToast('Link tidak valid. Gunakan format https://..., http://..., atau www....', 'warning');
-          el.quickLinkUrl.focus();
-          return;
-        }
-
-        const snippet = label ? `[${label}](${safeUrl})` : safeUrl;
-        const ta = el.inputContent;
-        const start = ta.selectionStart ?? ta.value.length;
-        const end = ta.selectionEnd ?? ta.value.length;
-        const before = ta.value.slice(0, start);
-        const after = ta.value.slice(end);
-        const prefix = before && !/[\s\n]$/.test(before) ? '\n' : '';
-        const suffix = after && !/^[\s\n]/.test(after) ? '\n' : '';
-        const inserted = `${prefix}${snippet}${suffix}`;
-
-        ta.value = `${before}${inserted}${after}`;
-        const caret = start + inserted.length;
-        ta.focus();
-        ta.setSelectionRange(caret, caret);
-
-        el.quickLinkText.value = '';
-        el.quickLinkUrl.value = '';
-        updateEditorLivePreview();
-        showToast('Link ditambahkan & siap diklik.', 'success');
-      }
-
-      /**
-       * Paste text or link from clipboard into the editor textarea and refresh preview.
-       */
-      async function handlePasteFromClipboard() {
-        try {
-          if (!navigator.clipboard || !navigator.clipboard.readText) {
-            showToast('Gunakan Ctrl+V atau tekan lama lalu Tempel di kotak konten.', 'warning');
-            el.inputContent.focus();
-            return;
-          }
-          const clip = await navigator.clipboard.readText();
-          if (!clip) {
-            showToast('Clipboard kosong.', 'warning');
-            return;
-          }
-
-          const ta = el.inputContent;
-          const start = ta.selectionStart ?? ta.value.length;
-          const end = ta.selectionEnd ?? ta.value.length;
-          const before = ta.value.slice(0, start);
-          const after = ta.value.slice(end);
-          const prefix = before && !/[\s\n]$/.test(before) ? ' ' : '';
-
-          ta.value = `${before}${prefix}${clip}${after}`;
-          const pos = start + prefix.length + clip.length;
-          ta.focus();
-          ta.setSelectionRange(pos, pos);
-          updateEditorLivePreview();
-          showToast('Teks/link dari clipboard ditempelkan.', 'success');
-        } catch (_) {
-          showToast('Akses clipboard dibatasi. Silakan tempel langsung di kotak konten.', 'warning');
-          el.inputContent.focus();
-        }
-      }
-
-      /**
-       * Copy text to clipboard using Clipboard API with execCommand fallback.
-       */
-      function copyToClipboard(text, callback) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(text)
-            .then(() => callback(true))
-            .catch(() => fallbackCopy(text, callback));
-        } else {
-          fallbackCopy(text, callback);
-        }
-      }
-
-      function fallbackCopy(text, callback) {
-        try {
-          const area = document.createElement('textarea');
-          area.value = text;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(area);
-          callback(ok);
-        } catch (_) {
-          callback(false);
-        }
-      }
-
-      /**
-       * Download active post content as a .txt file.
-       */
-      function handleDownloadTxt() {
-        const post = getActivePost();
-        if (!post) return;
-        const safeName =
-          ((post.title || 'tanpa-judul')
-            .toLowerCase()
-            .replace(/[^a-z0-9-_]+/g, '-')
-            .replace(/^-+|-+$/g, '')) || 'postingan-gifhub';
-
-        const blob = new Blob([post.content || ''], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${safeName}.txt`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(`Mengunduh ${safeName}.txt`, 'success');
-      }
-
-      /**
-       * Render a deterministic QR matrix onto the modal canvas.
-       */
-      function renderQrCanvas(canvas, text) {
-        const ctx = canvas.getContext('2d');
-        const size = canvas.width;
-        const cells = 21;
-        const cellSize = Math.floor(size / cells);
-        const pad = Math.floor((size - cellSize * cells) / 2);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, size, size);
-
-        function drawFinder(gx, gy) {
-          ctx.fillStyle = '#110d2e';
-          ctx.fillRect(pad + gx * cellSize, pad + gy * cellSize, cellSize * 7, cellSize * 7);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(pad + (gx + 1) * cellSize, pad + (gy + 1) * cellSize, cellSize * 5, cellSize * 5);
-          ctx.fillStyle = '#4f46e5';
-          ctx.fillRect(pad + (gx + 2) * cellSize, pad + (gy + 2) * cellSize, cellSize * 3, cellSize * 3);
-        }
-
-        drawFinder(0, 0);
-        drawFinder(cells - 7, 0);
-        drawFinder(0, cells - 7);
-
-        let hash = 2166136261;
-        for (let i = 0; i < text.length; i++) {
-          hash ^= text.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
-
-        ctx.fillStyle = '#140f36';
-        for (let r = 0; r < cells; r++) {
-          for (let c = 0; c < cells; c++) {
-            const isFinder = (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8);
-            if (isFinder) continue;
-            const mix = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0;
-            const ch = text.length ? text.charCodeAt((r * cells + c) % text.length) : 1;
-            if (((mix + ch) & 1) === 0) {
-              ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize - 0.5, cellSize - 0.5);
-            }
-          }
-        }
-      }
-
-      function openQrModal() {
-        const post = getActivePost();
-        if (!post) return;
-        const title = (post.title && post.title.trim()) || 'Tanpa Judul';
-        el.qrPostTitle.textContent = title;
-        el.qrPayloadHint.textContent = post.content || '(Kosong)';
-        renderQrCanvas(el.qrCanvas, `${title}\n${post.content}`);
-        el.qrModal.classList.remove('hidden');
-        el.qrModal.classList.add('flex');
-      }
-
-      function closeQrModal() {
-        el.qrModal.classList.add('hidden');
-        el.qrModal.classList.remove('flex');
-      }
-
-      /**
-       * Render saved posts inside the drawer.
-       */
-      function renderDrawerList() {
-        el.savedCountBadge.textContent = String(posts.length);
-
-        el.savedPostsList.innerHTML = posts
+        savedPostsList.innerHTML = posts
           .map((p) => {
-            const active = p.id === activePostId;
-            const title = (p.title && p.title.trim()) || 'Tanpa Judul';
-            const snippet = (p.content || '').replace(/\s+/g, ' ').trim() || 'Kosong';
-            const countUrl = extractUrls(p.content || '').length;
-
+            const isCurrent = p.id === activePostId;
             return `
-              <div class="p-3.5 rounded-2xl border transition ${
-                active
-                  ? 'bg-indigo-600/25 border-indigo-400/50'
-                  : 'bg-[#19133d] border-indigo-400/15 hover:border-indigo-400/35'
-              }">
-                <div class="flex items-start justify-between gap-2">
-                  <button
-                    type="button"
-                    data-post-id="${escapeHtml(p.id)}"
-                    class="open-saved-post-btn text-left flex-1 min-w-0 focus:outline-none"
-                  >
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-sm text-white truncate">${escapeHtml(title)}</span>
-                      ${
-                        active
-                          ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500 text-white font-bold shrink-0">Aktif</span>'
-                          : ''
-                      }
-                    </div>
-                    <p class="text-xs text-indigo-200/70 line-clamp-2 mt-1">${escapeHtml(snippet)}</p>
-                    <div class="flex items-center gap-3 mt-2 text-[11px] text-indigo-300/75">
-                      <span>${(p.content || '').length} karakter</span>
-                      <span>•</span>
-                      <span>${countUrl} URL</span>
-                    </div>
-                  </button>
-
+              <div class="p-3 rounded-2xl ${isCurrent ? 'bg-indigo-600/25 border-indigo-400/40' : 'bg-[#181142]/80 border-indigo-400/15'} border space-y-2">
+                <button type="button" data-open-post="${escapeHtml(p.id)}" class="w-full text-left focus:outline-none">
+                  <div class="text-sm font-bold text-white truncate">${escapeHtml(p.title || 'Tanpa Judul')}</div>
+                  <div class="text-xs text-indigo-200/75 line-clamp-2 mt-0.5">${escapeHtml(p.content || '')}</div>
+                </button>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[11px] text-indigo-300/70">${(p.content || '').length} karakter</span>
                   ${
                     posts.length > 1
-                      ? `<button
-                          type="button"
-                          data-delete-id="${escapeHtml(p.id)}"
-                          class="delete-saved-post-btn p-2 rounded-xl hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 transition shrink-0"
-                          title="Hapus postingan"
-                          aria-label="Hapus postingan"
-                        >
-                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                        </button>`
+                      ? `<button type="button" data-delete-post="${escapeHtml(p.id)}" class="text-[11px] font-semibold text-rose-300 hover:text-rose-200">Hapus</button>`
                       : ''
                   }
                 </div>
-              </div>
-            `;
+              </div>`;
           })
           .join('');
-
-        el.savedPostsList.querySelectorAll('.open-saved-post-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.postId;
-            if (!id) return;
-            activePostId = id;
-            savePosts();
-            closeDrawer();
-            showReader();
-            showToast('Postingan dibuka.', 'info');
-          });
-        });
-
-        el.savedPostsList.querySelectorAll('.delete-saved-post-btn').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.deleteId;
-            if (!id || posts.length <= 1) return;
-            posts = posts.filter((item) => item.id !== id);
-            if (activePostId === id) {
-              activePostId = posts[0].id;
-            }
-            savePosts();
-            renderDrawerList();
-            if (!el.readerView.classList.contains('hidden')) {
-              renderReader();
-            }
-            showToast('Postingan dihapus.', 'info');
-          });
-        });
       }
 
       function openDrawer() {
-        renderDrawerList();
-        el.postsDrawer.classList.remove('hidden');
+        renderSavedDrawer();
+        drawerBackdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
       }
 
       function closeDrawer() {
-        el.postsDrawer.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => drawerBackdrop.classList.add('hidden'), 280);
       }
 
-      /**
-       * Bind all interactive event listeners reliably across typing, pasting, and clicking.
-       */
-      function bindEvents() {
-        el.themeToggleBtn.addEventListener('click', () => {
-          const next = el.html.classList.contains('dark') ? 'light' : 'dark';
-          applyTheme(next);
-          showToast(next === 'light' ? 'Tema terang aktif.' : 'Tema gelap aktif.', 'info');
-        });
+      function generateStandaloneSlugHtml(post, slug) {
+        const safeSlug = (slug || 'postingan').trim().replace(/[^a-zA-Z0-9-_]/g, '-') || 'postingan';
+        const safeTitle = escapeHtml(post.title || 'Tanpa Judul');
+        const safeBodyHtml = renderClickableHtml(post.content || '');
+        const safeRaw = escapeHtml(post.content || '');
+        return `<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle} — Gifhub (${escapeHtml(safeSlug)})</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="min-h-screen bg-[#070814] text-slate-100 p-4 sm:p-8 flex items-start justify-center">
+  <article class="w-full max-w-2xl rounded-3xl bg-gradient-to-b from-[#1f1654] via-[#171140] to-[#120d33] border border-indigo-400/20 p-6 sm:p-8 space-y-5 shadow-2xl">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Gifhub</span>
+      <button type="button" id="copy-btn" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Salin Konten</button>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-white break-words">${safeTitle}</h1>
+    <div class="rounded-2xl bg-[#0c0821]/95 border border-indigo-400/20 p-4 text-sm sm:text-base leading-relaxed text-indigo-50 break-words">
+      ${safeBodyHtml}
+    </div>
+    <textarea id="raw-copy" class="sr-only" readonly>${safeRaw}</textarea>
+  </article>
+  <script>
+    document.getElementById('copy-btn').addEventListener('click', function () {
+      const val = document.getElementById('raw-copy').value;
+      navigator.clipboard?.writeText(val);
+      this.textContent = 'Tersalin!';
+      setTimeout(() => { this.textContent = 'Salin Konten'; }, 1800);
+    });
+  <\/script>
+</body>
+</html>`;
+      }
 
-        el.brandHomeBtn.addEventListener('click', () => {
-          showReader();
-        });
+      // Event Listeners Editor
+      titleInput.addEventListener('input', updateEditorPreview);
+      contentInput.addEventListener('input', updateEditorPreview);
+      contentInput.addEventListener('paste', () => setTimeout(updateEditorPreview, 0));
 
-        el.viewActivePostBtn.addEventListener('click', () => {
-          showReader();
-        });
-
-        el.cancelEditBtn.addEventListener('click', () => {
-          editingPostId = null;
-          showReader();
-        });
-
-        el.openCreateBtn.addEventListener('click', () => {
-          showEditor(null);
-          el.inputContent.focus();
-        });
-
-        el.editCurrentBtn.addEventListener('click', () => {
-          showEditor(getActivePost());
-          el.inputContent.focus();
-        });
-
-        el.drawerNewPostBtn.addEventListener('click', () => {
-          closeDrawer();
-          showEditor(null);
-          el.inputContent.focus();
-        });
-
-        // Update character count, URL count, and clickable preview immediately on typing/pasting
-        el.inputContent.addEventListener('input', updateEditorLivePreview);
-        el.inputContent.addEventListener('change', updateEditorLivePreview);
-        el.inputContent.addEventListener('keyup', updateEditorLivePreview);
-        el.inputContent.addEventListener('paste', () => {
-          updateEditorLivePreview();
-          requestAnimationFrame(updateEditorLivePreview);
-          setTimeout(updateEditorLivePreview, 0);
-        });
-
-        el.insertLinkBtn.addEventListener('click', handleInsertLink);
-        el.pasteClipboardBtn.addEventListener('click', handlePasteFromClipboard);
-
-        el.clearEditorBtn.addEventListener('click', () => {
-          el.inputTitle.value = '';
-          el.quickLinkText.value = '';
-          el.quickLinkUrl.value = '';
-          el.inputContent.value = '';
-          updateEditorLivePreview();
-          el.inputContent.focus();
-          showToast('Isi editor dibersihkan.', 'info');
-        });
-
-        el.postForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const rawTitle = el.inputTitle.value.trim();
-          const content = el.inputContent.value;
-
-          if (!content.trim()) {
-            showToast('Silakan tempel link atau tulis konten terlebih dahulu.', 'warning');
-            el.inputContent.focus();
-            return;
-          }
-
-          const finalTitle = rawTitle || 'Tanpa Judul';
-
-          if (editingPostId) {
-            posts = posts.map((p) =>
-              p.id === editingPostId
-                ? { ...p, title: finalTitle, content, updatedAt: Date.now() }
-                : p
-            );
-            activePostId = editingPostId;
-            editingPostId = null;
-            showToast('Postingan diperbarui & link aktif siap diklik!', 'success');
-          } else {
-            const newPost = {
-              id: `post-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-              title: finalTitle,
-              content,
-              createdAt: Date.now()
-            };
-            posts = [newPost, ...posts];
-            activePostId = newPost.id;
-            showToast('Postingan dipublikasikan & link aktif siap diklik!', 'success');
-          }
-
-          savePosts();
-          showReader();
-        });
-
-        el.readerTabs.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            setReaderTab(btn.dataset.tab);
-          });
-        });
-
-        el.copyContentBtn.addEventListener('click', () => {
-          const post = getActivePost();
-          if (!post) return;
-          copyToClipboard(post.content || '', (ok) => {
-            if (ok) {
-              el.copyBtnText.textContent = 'Tersalin!';
-              showToast('Konten disalin ke clipboard.', 'success');
-              setTimeout(() => {
-                el.copyBtnText.textContent = 'Salin Konten';
-              }, 1800);
-            } else {
-              showToast('Gagal menyalin konten.', 'warning');
+      document.getElementById('paste-clipboard-btn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clipText = await navigator.clipboard.readText();
+            if (clipText) {
+              const start = contentInput.selectionStart ?? contentInput.value.length;
+              const end = contentInput.selectionEnd ?? contentInput.value.length;
+              contentInput.value =
+                contentInput.value.slice(0, start) + clipText + contentInput.value.slice(end);
+              updateEditorPreview();
+              showToast('Teks/link dari clipboard ditempel');
+              return;
             }
-          });
-        });
-
-        el.fontDecBtn.addEventListener('click', () => {
-          fontScale = Math.max(75, fontScale - 10);
-          el.panelRich.style.fontSize = `${fontScale}%`;
-          el.fontSizeLabel.textContent = `${fontScale}%`;
-        });
-
-        el.fontIncBtn.addEventListener('click', () => {
-          fontScale = Math.min(160, fontScale + 10);
-          el.panelRich.style.fontSize = `${fontScale}%`;
-          el.fontSizeLabel.textContent = `${fontScale}%`;
-        });
-
-        el.fontResetBtn.addEventListener('click', () => {
-          fontScale = 100;
-          el.panelRich.style.fontSize = '100%';
-          el.fontSizeLabel.textContent = '100%';
-        });
-
-        el.qrCodeBtn.addEventListener('click', openQrModal);
-        el.closeQrBtn.addEventListener('click', closeQrModal);
-        el.qrModalBackdrop.addEventListener('click', closeQrModal);
-
-        el.downloadTxtBtn.addEventListener('click', handleDownloadTxt);
-
-        el.shareBtn.addEventListener('click', () => {
-          const post = getActivePost();
-          if (!post) return;
-          const title = (post.title && post.title.trim()) || 'Tanpa Judul';
-          const text = `${title}\n\n${post.content}`;
-
-          if (navigator.share) {
-            navigator.share({ title: `${title} — Gifhub`, text: post.content }).catch(() => {});
-          } else {
-            copyToClipboard(text, (ok) => {
-              showToast(
-                ok ? 'Konten disalin untuk dibagikan.' : 'Tidak dapat membagikan otomatis.',
-                ok ? 'success' : 'warning'
-              );
-            });
           }
-        });
+        } catch (_) {}
+        contentInput.focus();
+        showToast('Gunakan Tempel (Paste) langsung di kolom konten');
+      });
 
-        el.reportBtn.addEventListener('click', () => {
-          showToast('Laporan postingan telah dikirim.', 'info');
-        });
+      document.getElementById('clear-editor-btn').addEventListener('click', () => {
+        titleInput.value = '';
+        contentInput.value = '';
+        quickLabelInput.value = '';
+        quickUrlInput.value = '';
+        updateEditorPreview();
+        showToast('Editor dibersihkan');
+      });
 
-        el.menuDrawerBtn.addEventListener('click', openDrawer);
-        el.closeDrawerBtn.addEventListener('click', closeDrawer);
-        el.postsDrawerBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('insert-link-btn').addEventListener('click', () => {
+        const rawUrl = quickUrlInput.value.trim();
+        const normalized = normalizeUrl(rawUrl);
+        if (!normalized) {
+          showToast('Masukkan link valid (diawali https://, http://, atau www.)');
+          quickUrlInput.focus();
+          return;
+        }
+        const label = quickLabelInput.value.trim();
+        const snippet = label ? `[${label}](${normalized})` : normalized;
+        const start = contentInput.selectionStart ?? contentInput.value.length;
+        const end = contentInput.selectionEnd ?? contentInput.value.length;
+        const before = contentInput.value.slice(0, start);
+        const after = contentInput.value.slice(end);
+        const needsSpaceBefore = before && !/[\s\n]$/.test(before);
+        const needsSpaceAfter = after && /^[^\s\n]/.test(after);
+        contentInput.value =
+          before + (needsSpaceBefore ? '\n' : '') + snippet + (needsSpaceAfter ? '\n' : '') + after;
+        quickLabelInput.value = '';
+        quickUrlInput.value = '';
+        updateEditorPreview();
+        showToast('Link berhasil disisipkan');
+      });
 
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeQrModal();
-            closeDrawer();
-          }
-        });
+      document.getElementById('save-post-btn').addEventListener('click', () => {
+        const title = titleInput.value.trim() || 'Tanpa Judul';
+        const content = contentInput.value;
+        if (!content.trim()) {
+          showToast('Isi tulisan atau tempel link terlebih dahulu');
+          contentInput.focus();
+          return;
+        }
+
+        const newId = 'post-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+        const newPost = {
+          id: newId,
+          title,
+          content,
+          updatedAt: Date.now(),
+        };
+
+        posts.unshift(newPost);
+        activePostId = newId;
+        savePostsToStorage();
+
+        const autoUrl = getAutoShareUrl(newPost);
+        try {
+          window.history.replaceState(null, '', `#post=${encodePostPayload(newPost)}`);
+        } catch (_) {}
+
+        navigator.clipboard?.writeText(autoUrl).catch(() => {});
+        switchMode('reader');
+        showToast('Postingan disimpan & link otomatis disalin');
+      });
+
+      // Navigasi & Mode
+      document.getElementById('brand-home-btn').addEventListener('click', () => {
+        titleInput.value = '';
+        contentInput.value = '';
+        switchMode('editor');
+      });
+
+      document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+        switchMode('reader');
+      });
+
+      document.getElementById('new-post-btn').addEventListener('click', () => {
+        titleInput.value = '';
+        contentInput.value = '';
+        switchMode('editor');
+      });
+
+      document.getElementById('edit-current-btn').addEventListener('click', () => {
+        const post = getActivePost();
+        titleInput.value = post.title === 'Tanpa Judul' ? '' : post.title;
+        contentInput.value = post.content;
+        switchMode('editor');
+      });
+
+      // Tab Reader
+      document.querySelectorAll('.reader-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchReaderTab(btn.dataset.tab));
+      });
+
+      // Salin konten & link otomatis
+      document.getElementById('copy-content-btn').addEventListener('click', () => {
+        const post = getActivePost();
+        navigator.clipboard?.writeText(post.content || '').catch(() => {});
+        showToast('Konten postingan disalin');
+      });
+
+      document.getElementById('copy-auto-link-btn').addEventListener('click', () => {
+        const post = getActivePost();
+        const url = getAutoShareUrl(post);
+        navigator.clipboard?.writeText(url).catch(() => {});
+        showToast('Link postingan otomatis disalin');
+      });
+
+      // Ukuran font
+      document.getElementById('font-dec-btn').addEventListener('click', () => {
+        fontScale = Math.max(80, fontScale - 10);
+        applyFontScale();
+      });
+
+      document.getElementById('font-inc-btn').addEventListener('click', () => {
+        fontScale = Math.min(150, fontScale + 10);
+        applyFontScale();
+      });
+
+      // Kode QR, Unduh .txt, Bagikan
+      document.getElementById('qr-btn').addEventListener('click', () => {
+        const post = getActivePost();
+        const shareUrl = getAutoShareUrl(post);
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+        qrUrlPreview.textContent = shareUrl;
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+      });
+
+      document.getElementById('close-qr-btn').addEventListener('click', () => {
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      });
+
+      document.getElementById('download-txt-btn').addEventListener('click', () => {
+        const post = getActivePost();
+        const slug = (post.title || 'postingan').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'postingan';
+        const blob = new Blob([post.content || ''], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${slug}.txt`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Berkas .txt diunduh');
+      });
+
+      document.getElementById('share-btn').addEventListener('click', async () => {
+        const post = getActivePost();
+        const shareUrl = getAutoShareUrl(post);
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: post.title || 'Gifhub', url: shareUrl });
+            return;
+          } catch (_) {}
+        }
+        navigator.clipboard?.writeText(shareUrl).catch(() => {});
+        showToast('Tautan berbagi disalin ke clipboard');
+      });
+
+      // Generator <slug>/index.html
+      document.getElementById('copy-slug-html-btn').addEventListener('click', () => {
+        const slug = document.getElementById('github-slug-input').value;
+        const htmlCode = generateStandaloneSlugHtml(getActivePost(), slug);
+        navigator.clipboard?.writeText(htmlCode).catch(() => {});
+        showToast('Kode index.html untuk folder slug disalin');
+      });
+
+      document.getElementById('download-slug-html-btn').addEventListener('click', () => {
+        const slug = document.getElementById('github-slug-input').value;
+        const htmlCode = generateStandaloneSlugHtml(getActivePost(), slug);
+        const blob = new Blob([htmlCode], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Berkas index.html diunduh');
+      });
+
+      // Drawer Postingan Tersimpan
+      document.getElementById('menu-drawer-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-new-post-btn').addEventListener('click', () => {
+        closeDrawer();
+        titleInput.value = '';
+        contentInput.value = '';
+        switchMode('editor');
+      });
+
+      savedPostsList.addEventListener('click', (e) => {
+        const openId = e.target.closest('[data-open-post]')?.dataset.openPost;
+        if (openId) {
+          activePostId = openId;
+          closeDrawer();
+          switchMode('reader');
+          return;
+        }
+        const delId = e.target.closest('[data-delete-post]')?.dataset.deletePost;
+        if (delId && posts.length > 1) {
+          posts = posts.filter((p) => p.id !== delId);
+          if (activePostId === delId) activePostId = posts[0].id;
+          savePostsToStorage();
+          if (currentMode === 'reader') renderReader();
+          showToast('Postingan dihapus');
+        }
+      });
+
+      // Tema Terang / Gelap
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.classList.toggle('dark', !isLight);
+        document.body.classList.toggle('bg-[#f4f3ff]', isLight);
+        document.body.classList.toggle('text-slate-900', isLight);
+        document.body.classList.toggle('bg-[#070814]', !isLight);
+        document.body.classList.toggle('text-slate-100', !isLight);
+        sunIcon.classList.toggle('hidden', !isLight);
+        moonIcon.classList.toggle('hidden', isLight);
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (_) {}
       }
 
-      // Initialize application directly into the Gifhub post creation editor
-      window.addEventListener('DOMContentLoaded', () => {
-        initTheme();
-        loadPosts();
-        bindEvents();
-        showEditor(null);
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(next);
       });
+
+      // Inisialisasi awal
+      applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+      updateBadge();
+      renderSavedDrawer();
+
+      const hash = window.location.hash || '';
+      const postHashMatch = hash.match(/^#post=(.+)$/);
+      if (postHashMatch) {
+        const decoded = decodePostPayload(postHashMatch[1]);
+        if (decoded) {
+          const existingIndex = posts.findIndex((p) => p.id === decoded.id);
+          if (existingIndex === -1) posts.unshift(decoded);
+          activePostId = decoded.id;
+          savePostsToStorage();
+          switchMode('reader');
+        } else {
+          switchMode('editor');
+        }
+      } else {
+        switchMode('editor');
+      }
     })();
   </script>
 </body>
 </html>
-```
