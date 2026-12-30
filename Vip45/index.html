@@ -4,62 +4,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIP45 - PasteLink</title>
+<title>Pastelink - VIP45</title>
 <style>
+* { box-sizing: border-box; }
+
 body {
-  background: #eeeeee;
-  font-family: Arial, sans-serif;
   margin: 0;
-  padding: 20px;
+  background: #050b1d;
+  color: #e2e8f5;
+  font-family: Arial, sans-serif;
 }
+
+header {
+  background: #111b30;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #28344c;
+}
+
+.logo {
+  background: #533cf0;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand span { color: #9186ff; }
+
+.subtitle {
+  color: #a4b0c5;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
 .container {
-  max-width: 600px;
-  margin: 30px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 8px;
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 0 15px;
 }
-h2 { color: #222; }
-.link {
-  display: block;
-  background: #f5f5f5;
-  padding: 15px;
-  margin: 12px 0;
-  border-left: 4px solid #2196f3;
-  color: #222;
-  text-decoration: none;
-  border-radius: 5px;
+
+.card {
+  background: #19283c;
+  border: 1px solid #27364b;
+  border-radius: 35px;
+  overflow: hidden;
 }
-.link:hover {
-  background: #e5f2ff;
+
+.top {
+  padding: 35px;
 }
-.footer {
-  text-align: center;
-  color: gray;
-  font-size: 12px;
-  margin-top: 25px;
+
+h1 {
+  margin: 10px 0;
+  font-size: 36px;
+}
+
+.description {
+  color: #94a5bd;
+  line-height: 1.5;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+button {
+  background: #263750;
+  border: 1px solid #34455e;
+  color: #dbe6f5;
+  padding: 12px 17px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button.active {
+  background: #34465f;
+  font-weight: bold;
+}
+
+.copy {
+  border-radius: 20px;
+  padding: 15px 25px;
+}
+
+.content {
+  background: #101a2e;
+  padding: 45px 35px;
+  min-height: 280px;
+  font-size: 25px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.content a {
+  color: #9388ff;
+  text-decoration: underline;
+}
+
+.bottom {
+  padding: 25px 35px 35px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.tools button {
+  background: transparent;
+  border: none;
+  font-weight: bold;
+}
+
+.new {
+  color: #9b8cff;
+  margin-top: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  border-top: 1px solid #26344c;
+  padding: 45px 25px;
+  color: #8998b0;
+  line-height: 1.8;
+}
+
+footer .brand { color: white; }
+
+.hidden { display: none; }
+
+@media(max-width:600px) {
+  .container { margin: 45px auto; }
+  .top { padding: 25px; }
+  h1 { font-size: 30px; }
+  .content { padding: 30px 25px; font-size: 21px; }
+  .bottom { padding: 20px 25px; }
+  .logo { width: 55px; height: 55px; }
 }
 </style>
 </head>
+
 <body>
 
+<header>
+  <div class="logo">🔗</div>
+  <div>
+    <div class="brand">Paste<span>link</span></div>
+    <div class="subtitle">Layanan Simpan & Berbagi Teks Cepat</div>
+  </div>
+</header>
+
 <div class="container">
-<h2>📌 VIP45 PASTELINK</h2>
-<p>🔥 Kumpulan Link Telegram</p>
+<div class="card">
 
-<a class="link" href="https://t.me/USERNAME_GRUP">
-👉 JOIN GRUP TELEGRAM
-</a>
+<div class="top">
+  <h1 id="title">Tanpa Judul</h1>
+  <p class="description">
+    Tautan aktif dan dapat diakses langsung.
+  </p>
 
-<a class="link" href="https://t.me/USERNAME_CHANNEL">
-👉 JOIN CHANNEL TELEGRAM
-</a>
+  <div class="tabs">
+    <button class="active" onclick="showTab('text',this)">Teks & Link</button>
+    <button onclick="showTab('urls',this)">Daftar URL</button>
+    <button onclick="showTab('raw',this)">Raw</button>
+  </div>
 
-<hr>
-
-<p>❤️ THANKS FOR VISITING</p>
-<div class="footer">VIP45 © 2026</div>
+  <button class="copy" onclick="copyContent()">▢ Salin Konten</button>
 </div>
 
+<div class="content" id="content"></div>
+
+<div class="bottom">
+  <div class="tools">
+    <button onclick="changeSize(-2)">A-</button>
+    <button id="percent">100%</button>
+    <button onclick="changeSize(2)">A+</button>
+    <button onclick="downloadText()">♧ Unduh .txt</button>
+    <button onclick="sharePage()">♧ Bagikan</button>
+  </div>
+
+  <div class="new" onclick="newPaste()">
+    + Buat Paste Baru
+  </div>
+</div>
+
+</div>
+</div>
+
+<footer>
+  <div class="brand">🔗 Paste<span>link</span></div>
+  Layanan simpan & berbagi teks atau tautan dengan mudah.
+  <br>
+  © 2026 PasteLink - VIP45
+</footer>
+
+<script>
+
+// EDIT KONTEN DI SINI
+
+const pasteTitle = "Tanpa Judul";
+
+const pasteText = `JOIN SEKARANG
+
+https://t.me/USERNAME_GRUP
+
+Hanya di kode nuklir
+
+Jika ada kendala chat admin
+
+@USERNAME_ADMIN
+
+Note
+
+Butuh persetujuan admin untuk join grup`;
+
+document.getElementById("title").innerText = pasteTitle;
+
+let size = 25;
+let currentTab = "text";
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function renderText() {
+  const urls = pasteText.match(/https?:\/\/[^\s]+/g) || [];
+  let html = escapeHTML(pasteText);
+
+  html = html.replace(
+    /https?:\/\/[^\s<]+/g,
+    url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`
+  );
+
+  return html.replace(/\n/g, "<br>");
+}
+
+function showTab(tab, btn) {
+  currentTab = tab;
+
+  document.querySelectorAll(".tabs button")
+    .forEach(b => b.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  const box = document.getElementById("content");
+  const urls = pasteText.match(/https?:\/\/[^\s]+/g) || [];
+
+  if (tab === "text") {
+    box.innerHTML = renderText();
+    box.style.whiteSpace = "normal";
+  }
+
+  if (tab === "urls") {
+    box.style.whiteSpace = "normal";
+    box.innerHTML = urls.length
+      ? urls.map(u => `<p><a href="${u}" target="_blank">${escapeHTML(u)}</a></p>`).join("")
+      : "Tidak ada URL ditemukan.";
+  }
+
+  if (tab === "raw") {
+    box.style.whiteSpace = "pre-wrap";
+    box.innerText = pasteText;
+  }
+}
+
+function copyContent() {
+  navigator.clipboard.writeText(pasteText)
+    .then(() => alert("Konten berhasil disalin!"))
+    .catch(() => alert("Gagal menyalin konten."));
+}
+
+function changeSize(value) {
+  size = Math.max(12, Math.min(50, size + value));
+  document.getElementById("content").style.fontSize = size + "px";
+  document.getElementById("percent").innerText =
+    Math.round(size / 25 * 100) + "%";
+}
+
+function downloadText() {
+  const file = new Blob([pasteText], {type:"text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "pastelink.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({
+      title: pasteTitle,
+      url: location.href
+    });
+  } else {
+    navigator.clipboard.writeText(location.href)
+      .then(() => alert("Link halaman disalin!"));
+  }
+}
+
+function newPaste() {
+  window.location.href = "index.html";
+}
+
+showTab("text", document.querySelector(".tabs button"));
+
+</script>
 </body>
 </html>
